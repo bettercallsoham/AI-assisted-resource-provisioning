@@ -18,6 +18,7 @@ copilot-instructions.md
 # Locally trained model binaries and temporary artifacts
 /models/
 /tmp/
+/output/
 *.log
 .env.*
 !.env.example
@@ -31,3 +32,25 @@ copilot-instructions.md
 /PHASE_OUTPUT.md
 /documentation.md
 /Survey_paper.pdf
+/ui_redesign_backend_aswell.md
+/PRESENTATION_GUIDE.md
+
+# Local editor, agent and credential configuration
+.vscode/
+.idea/
+.agents/
+.codex/
+.aws/
+
+# Local analysis caches and test coverage
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,31 @@
+{
+  "scenarios": [
+    {
+      "preset": "spike",
+      "steps": 94,
+      "verified": true,
+      "capacity_violations": 0,
+      "normal_steps": 55,
+      "warning_steps": 0,
+      "critical_steps": 39,
+      "risk_forecast_target_step": 18,
+      "risk_forecast_issue_step": 17,
+      "actual_risk_step": 18
+    },
+    {
+      "preset": "surge",
+      "steps": 88,
+      "verified": true,
+      "capacity_violations": 0,
+      "normal_steps": 39,
+      "warning_steps": 2,
+      "critical_steps": 47,
+      "risk_forecast_target_step": 21,
+      "risk_forecast_issue_step": 20,
+      "actual_risk_step": 21
+    }
+  ],
+  "metrics_recomputed": true,
+  "causal_windows_verified": true,
+  "models_reloaded": true
+}

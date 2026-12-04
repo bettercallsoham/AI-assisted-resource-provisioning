@@ -1,0 +1,32 @@
+{
+  "capacities": {
+    "cpu": 16632000.0,
+    "memory": 103347650560.0,
+    "network": 93750000.0,
+    "storage": 1576960.0
+  },
+  "coefficients": {
+    "cpu": 499.8495142179117,
+    "memory": 284984.1380869508,
+    "network": 85.15477414218405
+  },
+  "requestCeiling": 30249.10412018199,
+  "governingResource": "cpu",
+  "warningFraction": 0.8,
+  "safeFraction": 0.85,
+  "bufferFraction": 0.1,
+  "horizonMinutes": 5,
+  "calibration": {
+    "rows": 6040,
+    "firstTimestamp": 1376318446,
+    "lastTimestamp": 1378130146,
+    "quantile": 0.95,
+    "method": "95th percentile resource/request ratio on training targets"
+  },
+  "signalCounts": {
+    "normal": 1295,
+    "warning": 0,
+    "critical": 0
+  },
+  "sourceHash": "9f37e9b0d5f811ecc5ee902154ba35a7a6ebd0ba6b522a4e0d81673f764df58c"
+}

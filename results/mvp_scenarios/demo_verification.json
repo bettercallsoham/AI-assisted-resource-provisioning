@@ -1,0 +1,70 @@
+[
+  {
+    "preset": "spike",
+    "steps": 94,
+    "transitions": [
+      {
+        "step": 0,
+        "phase": "Quiet period",
+        "state": "normal"
+      },
+      {
+        "step": 18,
+        "phase": "Deadline ramp",
+        "state": "critical"
+      },
+      {
+        "step": 44,
+        "phase": "Recovery",
+        "state": "normal"
+      },
+      {
+        "step": 65,
+        "phase": "Second ramp",
+        "state": "critical"
+      },
+      {
+        "step": 78,
+        "phase": "Recovery",
+        "state": "normal"
+      }
+    ],
+    "max_forecast_fraction": 1.1324410438537598,
+    "total_rejected": 6753,
+    "max_additivity": 1.3642420526593924e-12
+  },
+  {
+    "preset": "surge",
+    "steps": 88,
+    "transitions": [
+      {
+        "step": 0,
+        "phase": "Quiet period",
+        "state": "normal"
+      },
+      {
+        "step": 21,
+        "phase": "Event ramp",
+        "state": "warning"
+      },
+      {
+        "step": 22,
+        "phase": "Event ramp",
+        "state": "critical"
+      },
+      {
+        "step": 69,
+        "phase": "Recovery",
+        "state": "warning"
+      },
+      {
+        "step": 70,
+        "phase": "Recovery",
+        "state": "normal"
+      }
+    ],
+    "max_forecast_fraction": 1.0668662786483765,
+    "total_rejected": 8809,
+    "max_additivity": 1.4779288903810084e-12
+  }
+]

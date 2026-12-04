@@ -1,0 +1,17 @@
+{
+  "http_verified": true,
+  "port": 5181,
+  "final_archive_matches_served_build": true,
+  "scenarios": [
+    {
+      "preset": "spike",
+      "frames": 94,
+      "normal_to_risk_to_normal": true
+    },
+    {
+      "preset": "surge",
+      "frames": 88,
+      "normal_to_risk_to_normal": true
+    }
+  ]
+}
