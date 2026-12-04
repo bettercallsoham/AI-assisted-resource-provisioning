@@ -1,0 +1,209 @@
+{
+  "first_test_forecast": {
+    "target_timestamp": 1378518646,
+    "actual_vm_count_rule_derived": 42.0,
+    "rf_prediction": 46.888398489761514,
+    "base_value": 56.66489686468647,
+    "placement_requested_vms": 47,
+    "contributions": [
+      {
+        "feature": "request_rate_simulated_req_per_s",
+        "value": 3166.297325156045,
+        "contribution_vms": -6.493024312614493
+      },
+      {
+        "feature": "lstm_predicted_request_rate_req_s",
+        "value": 3110.8822607104194,
+        "contribution_vms": -3.3618615191246044
+      },
+      {
+        "feature": "cpu_usage_mhz_real_sum",
+        "value": 1360624.1303110328,
+        "contribution_vms": -0.5166224195003218
+      },
+      {
+        "feature": "network_received_kb_per_s_real_sum",
+        "value": 84542.24120879115,
+        "contribution_vms": 0.3247100233275865
+      },
+      {
+        "feature": "disk_read_kb_per_s_real_sum",
+        "value": 632981.8409090909,
+        "contribution_vms": 0.15566663942709355
+      },
+      {
+        "feature": "network_transmitted_kb_per_s_real_sum",
+        "value": 94114.38250915747,
+        "contribution_vms": 0.0981000403022793
+      },
+      {
+        "feature": "response_latency_simulated_weighted_ms",
+        "value": 50.61141533805224,
+        "contribution_vms": 0.07209425014828175
+      },
+      {
+        "feature": "memory_usage_kb_real_sum",
+        "value": 749496250.8021973,
+        "contribution_vms": -0.05766753923139566
+      },
+      {
+        "feature": "cpu_capacity_provisioned_mhz_real_sum",
+        "value": 9281571.529412031,
+        "contribution_vms": 0.055482246388888504
+      },
+      {
+        "feature": "observed_vm_rows",
+        "value": 1215.0,
+        "contribution_vms": -0.04316504246906911
+      },
+      {
+        "feature": "disk_write_kb_per_s_real_sum",
+        "value": 145128.39523809607,
+        "contribution_vms": -0.038915423553846466
+      },
+      {
+        "feature": "memory_capacity_provisioned_kb_real_sum",
+        "value": 11376969213.866665,
+        "contribution_vms": 0.028704681974673595
+      }
+    ]
+  },
+  "highest_rf_forecast": {
+    "target_timestamp": 1378834546,
+    "actual_vm_count_rule_derived": 54.0,
+    "rf_prediction": 63.97666361988047,
+    "base_value": 56.66489686468647,
+    "placement_requested_vms": 64,
+    "contributions": [
+      {
+        "feature": "request_rate_simulated_req_per_s",
+        "value": 4636.75581287464,
+        "contribution_vms": 3.8635254715844876
+      },
+      {
+        "feature": "lstm_predicted_request_rate_req_s",
+        "value": 4589.2775527427375,
+        "contribution_vms": 3.784748832344915
+      },
+      {
+        "feature": "memory_capacity_provisioned_kb_real_sum",
+        "value": 11649706384.533333,
+        "contribution_vms": -0.6132002845209988
+      },
+      {
+        "feature": "network_received_kb_per_s_real_sum",
+        "value": 442165.1495421258,
+        "contribution_vms": 0.3015090478065768
+      },
+      {
+        "feature": "cpu_capacity_provisioned_mhz_real_sum",
+        "value": 9420667.475204024,
+        "contribution_vms": -0.17492044168370427
+      },
+      {
+        "feature": "response_latency_simulated_weighted_ms",
+        "value": 66.2530088954887,
+        "contribution_vms": 0.11867711162037334
+      },
+      {
+        "feature": "cpu_usage_mhz_real_sum",
+        "value": 1865616.335918634,
+        "contribution_vms": 0.09155954116575085
+      },
+      {
+        "feature": "memory_usage_kb_real_sum",
+        "value": 872105289.3355315,
+        "contribution_vms": -0.05639896354343495
+      },
+      {
+        "feature": "observed_vm_rows",
+        "value": 1216.0,
+        "contribution_vms": -0.03326067449334881
+      },
+      {
+        "feature": "network_transmitted_kb_per_s_real_sum",
+        "value": 112395.8408424906,
+        "contribution_vms": 0.029214030592968593
+      },
+      {
+        "feature": "disk_read_kb_per_s_real_sum",
+        "value": 359474.0499999999,
+        "contribution_vms": 0.012689647718125627
+      },
+      {
+        "feature": "disk_write_kb_per_s_real_sum",
+        "value": 50308.827380952396,
+        "contribution_vms": -0.012376563397606398
+      }
+    ]
+  },
+  "largest_absolute_error": {
+    "target_timestamp": 1378528246,
+    "actual_vm_count_rule_derived": 7.0,
+    "rf_prediction": 41.47296712402338,
+    "base_value": 56.66489686468647,
+    "placement_requested_vms": 42,
+    "contributions": [
+      {
+        "feature": "request_rate_simulated_req_per_s",
+        "value": 2681.653678159627,
+        "contribution_vms": -8.912181240840704
+      },
+      {
+        "feature": "lstm_predicted_request_rate_req_s",
+        "value": 2792.388228404685,
+        "contribution_vms": -6.860235133619903
+      },
+      {
+        "feature": "network_received_kb_per_s_real_sum",
+        "value": 139352.48745421256,
+        "contribution_vms": 0.7325777362645499
+      },
+      {
+        "feature": "cpu_usage_mhz_real_sum",
+        "value": 1057989.6588602036,
+        "contribution_vms": -0.5451021343555723
+      },
+      {
+        "feature": "response_latency_simulated_weighted_ms",
+        "value": 51.53987032602385,
+        "contribution_vms": 0.12323362542758969
+      },
+      {
+        "feature": "observed_vm_rows",
+        "value": 1174.0,
+        "contribution_vms": 0.07238098159733808
+      },
+      {
+        "feature": "network_transmitted_kb_per_s_real_sum",
+        "value": 187358.39120879135,
+        "contribution_vms": 0.0691776554407608
+      },
+      {
+        "feature": "cpu_capacity_provisioned_mhz_real_sum",
+        "value": 8898051.598064018,
+        "contribution_vms": 0.05727375384467511
+      },
+      {
+        "feature": "memory_capacity_provisioned_kb_real_sum",
+        "value": 10895572448.503899,
+        "contribution_vms": 0.03250464134299811
+      },
+      {
+        "feature": "disk_write_kb_per_s_real_sum",
+        "value": 65143.75665445662,
+        "contribution_vms": 0.030621554186098472
+      },
+      {
+        "feature": "disk_read_kb_per_s_real_sum",
+        "value": 315772.8857142857,
+        "contribution_vms": 0.02397017607201819
+      },
+      {
+        "feature": "memory_usage_kb_real_sum",
+        "value": 543523021.5456322,
+        "contribution_vms": -0.016151356022990365
+      }
+    ]
+  }
+}

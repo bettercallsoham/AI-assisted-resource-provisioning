@@ -1,0 +1,78 @@
+{
+  "explained_rows": 1295,
+  "feature_count": 12,
+  "contribution_rows": 15540,
+  "max_additivity_absolute_error_vms": 3.730349362740526e-13,
+  "base_value_vms": 56.66489686468647,
+  "method": "TreeSHAP, tree_path_dependent, raw RF regression output",
+  "background": "Training path counts stored in forest, with no test background fit",
+  "shap_version": "0.54.1",
+  "sklearn_version": "1.9.1",
+  "model_sha256": "ba9f22966edc6d6cd02e6f6eacb7578b0ac9b907298848aaffdb4f08f8a119a3",
+  "input_sha256": "7f8d4da784212ec4ad2ec4e33dd6906ec746f8a259802f398938cb8528b6909a",
+  "target_is_rule_derived": true,
+  "scope": "Explains continuous RF output before ceiling to a requested integer VM count",
+  "interpretation": "Correlated infrastructure and simulated workload features share attribution. Shares describe model attribution magnitude and do not measure causation or forecast accuracy.",
+  "ranked_features": [
+    {
+      "feature": "request_rate_simulated_req_per_s",
+      "mean_abs_shap_vms": 10.938322625594425,
+      "share_percent": 47.48130953150825
+    },
+    {
+      "feature": "lstm_predicted_request_rate_req_s",
+      "mean_abs_shap_vms": 9.5930312435759,
+      "share_percent": 41.641639345676545
+    },
+    {
+      "feature": "cpu_usage_mhz_real_sum",
+      "mean_abs_shap_vms": 0.9004670346437623,
+      "share_percent": 3.908766952512188
+    },
+    {
+      "feature": "memory_capacity_provisioned_kb_real_sum",
+      "mean_abs_shap_vms": 0.5908575679951874,
+      "share_percent": 2.564807423888641
+    },
+    {
+      "feature": "cpu_capacity_provisioned_mhz_real_sum",
+      "mean_abs_shap_vms": 0.31168975703050167,
+      "share_percent": 1.352989698506136
+    },
+    {
+      "feature": "network_received_kb_per_s_real_sum",
+      "mean_abs_shap_vms": 0.233299053999438,
+      "share_percent": 1.012709624274169
+    },
+    {
+      "feature": "response_latency_simulated_weighted_ms",
+      "mean_abs_shap_vms": 0.1413983634303198,
+      "share_percent": 0.613785101343988
+    },
+    {
+      "feature": "memory_usage_kb_real_sum",
+      "mean_abs_shap_vms": 0.11847787338892546,
+      "share_percent": 0.5142913380385602
+    },
+    {
+      "feature": "network_transmitted_kb_per_s_real_sum",
+      "mean_abs_shap_vms": 0.07791795701516394,
+      "share_percent": 0.338227968010653
+    },
+    {
+      "feature": "disk_write_kb_per_s_real_sum",
+      "mean_abs_shap_vms": 0.06025817029637026,
+      "share_percent": 0.26156998047850216
+    },
+    {
+      "feature": "observed_vm_rows",
+      "mean_abs_shap_vms": 0.039159656747851615,
+      "share_percent": 0.16998509248956392
+    },
+    {
+      "feature": "disk_read_kb_per_s_real_sum",
+      "mean_abs_shap_vms": 0.03223305380008531,
+      "share_percent": 0.13991794327280943
+    }
+  ]
+}

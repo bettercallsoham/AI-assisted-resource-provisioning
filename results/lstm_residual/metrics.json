@@ -1,0 +1,47 @@
+{
+  "trials": [
+    {
+      "hidden_size": 16,
+      "beta": 0.05,
+      "validation_mae": 140.5166088892573,
+      "best_epoch": 11,
+      "epochs_run": 21
+    },
+    {
+      "hidden_size": 32,
+      "beta": 0.15,
+      "validation_mae": 140.73832944130868,
+      "best_epoch": 3,
+      "epochs_run": 13
+    },
+    {
+      "hidden_size": 32,
+      "beta": 0.4,
+      "validation_mae": 141.61954645115495,
+      "best_epoch": 3,
+      "epochs_run": 13
+    }
+  ],
+  "selected_validation_mae": 140.5166088892573,
+  "test_rows": 1295,
+  "metrics": {
+    "residual_lstm": {
+      "mae": 175.58723202024652,
+      "mse": 96367.29590044399,
+      "rmse": 310.4308230515198,
+      "r2": 0.8301173503869989
+    },
+    "last_value": {
+      "mae": 181.019204877644,
+      "mse": 101720.43973160115,
+      "rmse": 318.9364195754401,
+      "r2": 0.8206804740141683
+    },
+    "trailing_mean": {
+      "mae": 397.02078217017396,
+      "mse": 295855.6992949922,
+      "rmse": 543.9261891975714,
+      "r2": 0.47844598491936075
+    }
+  }
+}

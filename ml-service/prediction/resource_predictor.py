@@ -46,34 +46,36 @@ class ResourcePredictor:
             ]],
             dtype=float,
         )
+        if not np.isfinite(values).all() or (values < 0).any():
+            raise ValueError("Resource features must be finite and non-negative")
         scaled = self.scaler.transform(values)
-        return {
-            f"predicted_{resource}": max(0.0, float(model.predict(scaled)[0]))
-            for resource, model in self.models.items()
-        }
+        predictions = {f"predicted_{resource}": float(model.predict(scaled)[0])
+                       for resource, model in self.models.items()}
+        if any(not np.isfinite(value) or value < 0 for value in predictions.values()):
+            raise ValueError("RF returned an invalid resource prediction")
+        return predictions
 
     def explain(self, resource: str, values: np.ndarray) -> dict:
         if resource not in RESOURCE_NAMES:
             raise ValueError(f"Unsupported resource: {resource}")
         if values.shape != (1, len(FEATURE_NAMES)):
             raise ValueError(f"values must have shape (1, {len(FEATURE_NAMES)})")
+        if not np.isfinite(values).all() or (values < 0).any():
+            raise ValueError("Resource features must be finite and non-negative")
         scaled = self.scaler.transform(values)
         model = self.models[resource]
-        contributions = np.zeros(len(FEATURE_NAMES), dtype=float)
-        base_value = 0.0
-        for estimator in model.estimators_:
-            tree = estimator.tree_
-            node = 0
-            base_value += float(tree.value[node, 0, 0])
-            while tree.children_left[node] != tree.children_right[node]:
-                feature = int(tree.feature[node])
-                child = (int(tree.children_left[node]) if scaled[0, feature] <= tree.threshold[node]
-                         else int(tree.children_right[node]))
-                contributions[feature] += float(tree.value[child, 0, 0] - tree.value[node, 0, 0])
-                node = child
-        base_value /= len(model.estimators_)
-        contributions /= len(model.estimators_)
+        import shap
+        explainer = shap.TreeExplainer(model, model_output="raw", feature_perturbation="tree_path_dependent")
+        contributions = np.asarray(explainer.shap_values(scaled), dtype=float)
+        if contributions.shape != (1, len(FEATURE_NAMES)):
+            raise ValueError(f"Unexpected {resource} SHAP output shape: {contributions.shape}")
+        contributions = contributions[0]
+        base_value = float(np.asarray(explainer.expected_value).reshape(-1)[0])
         prediction = float(model.predict(scaled)[0])
+        if not np.isfinite(prediction) or not np.isfinite(base_value) or not np.isfinite(contributions).all() or not np.isclose(base_value + contributions.sum(), prediction, rtol=1e-5, atol=1e-5):
+            raise ValueError(f"{resource} explanation does not reconstruct its model output")
+        if prediction < 0:
+            raise ValueError(f"{resource} explanation is unavailable for a clipped negative model output")
         feature_contributions = [
             {
                 "name": name,
@@ -93,6 +95,7 @@ class ResourcePredictor:
         )
         return {
             "resource": resource,
+            "method": "TreeSHAP / tree_path_dependent / raw output",
             "prediction": prediction,
             "base_value": base_value,
             "feature_names": FEATURE_NAMES,

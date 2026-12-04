@@ -1,0 +1,85 @@
+{
+  "train_examples": 4040,
+  "test_examples": 1295,
+  "folds": [
+    {
+      "fit_examples": 2000,
+      "forecast_start": 2000,
+      "forecast_end_exclusive": 3300,
+      "fit_last_target": 1376918146,
+      "forecast_first_target": 1376918446
+    },
+    {
+      "fit_examples": 3300,
+      "forecast_start": 3300,
+      "forecast_end_exclusive": 4600,
+      "fit_last_target": 1377308146,
+      "forecast_first_target": 1377308446
+    },
+    {
+      "fit_examples": 4600,
+      "forecast_start": 4600,
+      "forecast_end_exclusive": 6040,
+      "fit_last_target": 1377698146,
+      "forecast_first_target": 1377698446
+    }
+  ],
+  "trials": [
+    {
+      "min_samples_leaf": 2,
+      "validation_metrics": {
+        "mae": 2.497681797551581,
+        "mse": 20.60804033024335,
+        "rmse": 4.539607948958076,
+        "r2": 0.9397339926088303
+      }
+    },
+    {
+      "min_samples_leaf": 8,
+      "validation_metrics": {
+        "mae": 2.201363784659677,
+        "mse": 14.598462032744516,
+        "rmse": 3.8207933773948723,
+        "r2": 0.9573083608792267
+      }
+    },
+    {
+      "min_samples_leaf": 20,
+      "validation_metrics": {
+        "mae": 2.1657028610240774,
+        "mse": 13.800808127692486,
+        "rmse": 3.7149438929400382,
+        "r2": 0.9596410143177447
+      }
+    }
+  ],
+  "metrics": {
+    "random_forest": {
+      "mae": 3.84824981586424,
+      "mse": 28.670309065448595,
+      "rmse": 5.354466272696897,
+      "r2": 0.7528725703288853
+    },
+    "last_value_rule": {
+      "mae": 2.58996138996139,
+      "mse": 20.942084942084943,
+      "rmse": 4.576252281297977,
+      "r2": 0.819486995697281
+    },
+    "trailing_mean_rule": {
+      "mae": 5.690347490347491,
+      "mse": 60.78996138996139,
+      "rmse": 7.79679173698781,
+      "r2": 0.47601308120490604
+    },
+    "lstm_direct_rule": {
+      "mae": 2.491119691119691,
+      "mse": 19.774517374517373,
+      "rmse": 4.446854773265861,
+      "r2": 0.8295509950522113
+    }
+  },
+  "sklearn_version": "1.9.1",
+  "target_is_rule_derived": true,
+  "limitation": "LSTM configuration and checkpoint were selected using the shared validation period. Test period was previously inspected during LSTM redesign."
+}

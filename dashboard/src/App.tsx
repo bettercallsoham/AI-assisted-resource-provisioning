@@ -1,172 +1,102 @@
 import { useEffect, useState } from "react";
-import { Alert, Box, Button, Chip, CircularProgress, LinearProgress, Paper, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material";
-import { CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis, Legend } from "recharts";
 
-const api = import.meta.env.VITE_API_URL ?? "http://localhost:3000/api";
-
-type Metrics = { requestRate: number | null; cpu: number | null; memory: number | null; network: number | null; latency: number | null; timestamp: string };
-type Host = { id: string; total_cpu: number; total_memory: number; total_network: number; allocated_cpu: number; allocated_memory: number; allocated_network: number };
-type Placement = { feasible: boolean; placements: Array<{ vm_id: string; host_id: string; increment: Record<string, number> }>; unplaced: string[] };
-type Proposal = { id: number; status: string; reason: string; decision: { decision: string; placement: Placement }; verification: { passed: boolean; message: string; hosts: Host[] } | null };
-type Feature = { name: string; value: number; contribution: number; direction: string };
-type Explanation = { prediction: number; features: Feature[]; ranked_importance: Array<{ name: string; importance: number }> };
-type Snapshot = {
-  metrics: Metrics; prediction: { predicted_request_rate: number; model: string; origin_timestamp: string; target_timestamp: string } | null;
-  resources: { predicted_cpu: number; predicted_memory: number; predicted_network: number } | null;
-  decision: { decision?: string; reason?: string; bottleneck?: string; safe_available_capacity?: Record<string, number>; requested_increment?: Record<string, number>; units?: Record<string, string> } | null;
-  placement: Placement | null; proposal: Proposal | null; hosts: Host[];
-  explanation: Record<string, Explanation> | null;
-  history: Array<{ timestamp: string; actual: number | null; predicted: number | null }>;
-  errors: string[]; events: Array<{ timestamp: string; event_type: string; message: string }>;
+type Point = { timestamp: number; actual: number; forecast: number; baseline: number; rf: number; target: number; requested: number; placed: number; rejected: number; activeHosts: number };
+type Contribution = { name: string; value: number; contribution: number; base: number };
+type Placement = { synthetic_vm_id: number; host_id: string; status: string; synthetic_demand_cpu_mhz: number; synthetic_demand_memory_kb: number };
+type Host = { host_id: string } & Record<string, string | number>;
+type Scores = Record<string, { mae: number; mse: number; rmse: number; r2: number }>;
+type Index = { series: Point[]; hostCapacities: Record<string, string>[]; lstmMetrics: { metrics: Scores }; rfMetrics: { metrics: Scores }; shapManifest: { base_value_vms: number } };
+type Snapshot = { point: Point; origin: Record<string, number>; hosts: Host[]; placements: Placement[]; shap: Contribution[] };
+const fmt = (n: number, digits = 1) => n.toLocaleString(undefined, { maximumFractionDigits: digits });
+const date = (t: number) => new Date(t * 1000).toLocaleString("en-GB", { timeZone: "UTC", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) + " UTC";
+const short = (t: number) => new Date(t * 1000).toLocaleTimeString("en-GB", { timeZone: "UTC", hour: "2-digit", minute: "2-digit" });
+const labels: Record<string, string> = {
+  request_rate_simulated_req_per_s: "Current requests · simulated",
+  lstm_predicted_request_rate_req_s: "LSTM workload forecast",
+  cpu_usage_mhz_real_sum: "CPU usage · real",
+  memory_capacity_provisioned_kb_real_sum: "Provisioned memory · real",
+  cpu_capacity_provisioned_mhz_real_sum: "Provisioned CPU · real",
+  network_received_kb_per_s_real_sum: "Network received · real",
+  network_transmitted_kb_per_s_real_sum: "Network transmitted · real",
+  response_latency_simulated_weighted_ms: "Latency · simulated",
+  memory_usage_kb_real_sum: "Memory usage · real",
+  disk_read_kb_per_s_real_sum: "Disk read · real",
+  disk_write_kb_per_s_real_sum: "Disk write · real",
+  observed_vm_rows: "Observed trace VMs",
 };
-type DemoStatus = { state: string; scenario: string | null; phase: string | null; started_at: string | null; ended_at: string | null; requests: number; successful: number; failed: number; error: string | null };
-
-const empty: Snapshot = {
-  metrics: { requestRate: null, cpu: null, memory: null, network: null, latency: null, timestamp: "" },
-  prediction: null, resources: null, decision: null, placement: null, proposal: null,
-  hosts: [], explanation: null, history: [], errors: [], events: [],
-};
-const label = (value: string) => value.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, character => character.toUpperCase());
-const show = (value: number | null | undefined, digits = 1) => value === null || value === undefined || !Number.isFinite(value)
-  ? "—" : value.toLocaleString(undefined, { maximumFractionDigits: digits });
-const time = (value: string | null) => value ? new Date(value).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—";
-
-async function request<T>(path: string, body?: object): Promise<T> {
-  const response = await fetch(`${api}${path}`, body === undefined ? undefined : {
-    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
-  });
-  const payload = await response.json() as T & { error?: string };
-  if (!response.ok) throw new Error(payload.error ?? `${path} returned ${response.status}`);
-  return payload;
+async function load<T>(path: string, signal: AbortSignal): Promise<T> {
+  const response = await fetch(import.meta.env.BASE_URL + "pipeline/" + path, { signal });
+  if (!response.ok) throw new Error("Saved experiment data could not be loaded (" + response.status + ").");
+  return response.json() as Promise<T>;
 }
-
-function MetricCard({ title, value, unit, detail }: { title: string; value: number | null; unit: string; detail: string }) {
-  return <Paper className="metric-card"><span className="overline">{title}</span><strong>{show(value)} <small>{unit}</small></strong><span className="microcopy">{detail}</span></Paper>;
+function Card({ label, value, detail }: { label: string; value: string; detail: string }) {
+  return <div className="stat"><span>{label}</span><strong>{value}</strong><small>{detail}</small></div>;
 }
-
-function HostCard({ host }: { host: Host }) {
-  const rows: Array<[string, number, number, string]> = [
-    ["CPU", host.allocated_cpu, host.total_cpu, "vCPU"],
-    ["Memory", host.allocated_memory, host.total_memory, "GiB"],
-    ["Network", host.allocated_network, host.total_network, "B/s"],
-  ];
-  return <div className="host-card"><div className="host-heading"><strong>{host.id}</strong><span>Committed allocation</span></div>{rows.map(([name, used, total, unit]) => <div className="host-resource" key={name}><div><span>{name}</span><b>{show(used)} / {show(total)} {unit}</b></div><LinearProgress variant="determinate" value={Math.min(100, used / total * 100)} /></div>)}<small>Decisions use an 80% per-host safety limit.</small></div>;
+function MetricTable({ scores, name }: { scores: Scores; name: string }) {
+  return <details className="evaluation"><summary>{name} evaluation · held-out period</summary><div className="table-scroll"><table><thead><tr><th>Predictor</th><th>MAE</th><th>MSE</th><th>RMSE</th><th>R²</th></tr></thead><tbody>{Object.entries(scores).map(([label, values]) => <tr key={label}><td>{label.replace(/_/g, " ")}</td>{[values.mae, values.mse, values.rmse, values.r2].map((n, i) => <td key={i}>{fmt(n, i === 3 ? 4 : 2)}</td>)}</tr>)}</tbody></table></div></details>;
 }
-
-function ExplainPanel({ resource, explanation }: { resource: string; explanation?: Explanation }) {
-  return <details className="explain-panel"><summary><span>{label(resource)} prediction</span><strong>{explanation ? show(explanation.prediction) : "Waiting"}</strong></summary>{explanation ? <div className="explain-content"><p>Tree-path contributions for this RF output; they do not prove causal demand.</p>{explanation.features.map(feature => <div className="explain-row" key={feature.name}><span>{label(feature.name)}</span><b className={feature.direction}>{feature.contribution >= 0 ? "+" : ""}{show(feature.contribution, 2)}</b></div>)}</div> : <p className="muted">Explanation appears after a successful live prediction.</p>}</details>;
-}
-
 export default function App() {
-  const [snapshot, setSnapshot] = useState<Snapshot>(empty);
-  const [demo, setDemo] = useState<DemoStatus | null>(null);
-  const [backendOnline, setBackendOnline] = useState(false);
-  const [demoError, setDemoError] = useState("");
-  const [actionError, setActionError] = useState("");
-  const [busy, setBusy] = useState(false);
-
+  const [index, setIndex] = useState<Index | null>(null);
+  const [selected, setSelected] = useState(47);
+  const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
+  const [error, setError] = useState("");
+  const [activeOnly, setActiveOnly] = useState(true);
+  const [filter, setFilter] = useState("");
+  const [range, setRange] = useState(48);
+  const [retry, setRetry] = useState(0);
   useEffect(() => {
-    let active = true;
-    let snapshotBusy = false;
-    let demoBusy = false;
-    const pollSnapshot = async () => {
-      if (snapshotBusy) return;
-      snapshotBusy = true;
-      try {
-        const next = await request<Snapshot>("/state");
-        if (active) { setSnapshot(next); setBackendOnline(true); }
-      } catch (error) {
-        if (active) { setBackendOnline(false); setSnapshot(previous => ({ ...previous, errors: [error instanceof Error ? error.message : "Backend unavailable"] })); }
-      } finally { snapshotBusy = false; }
-    };
-    const pollDemo = async () => {
-      if (demoBusy) return;
-      demoBusy = true;
-      try {
-        const next = await request<DemoStatus>("/demo/status");
-        if (active) { setDemo(next); setDemoError(""); }
-      } catch (error) {
-        if (active) setDemoError(error instanceof Error ? error.message : "Workload control unavailable");
-      } finally { demoBusy = false; }
-    };
-    void pollSnapshot();
-    void pollDemo();
-    const snapshotTimer = window.setInterval(pollSnapshot, 5000);
-    const demoTimer = window.setInterval(pollDemo, 2000);
-    return () => { active = false; window.clearInterval(snapshotTimer); window.clearInterval(demoTimer); };
-  }, []);
-
-  async function demoAction(path: string, body: object = {}) {
-    setBusy(true); setActionError("");
-    try {
-      if (path === "/demo/reset") {
-        const result = await request<{ demo: DemoStatus; hosts: Host[] }>(path, body);
-        setDemo(result.demo);
-        setSnapshot(previous => ({ ...previous, hosts: result.hosts, proposal: null, decision: null,
-          placement: null, history: [], events: [] }));
-      } else {
-        setDemo(await request<DemoStatus>(path, body));
-      }
-      setDemoError("");
-    } catch (error) { setActionError(error instanceof Error ? error.message : "Demo action failed"); }
-    finally { setBusy(false); }
-  }
-
-  async function proposalAction(path: string, body: object) {
-    setBusy(true); setActionError("");
-    try {
-      const proposal = await request<Proposal>(path, body);
-      setSnapshot(previous => ({ ...previous, proposal, decision: proposal.decision,
-        placement: proposal.decision.placement, hosts: proposal.verification?.hosts ?? previous.hosts }));
-    } catch (error) { setActionError(error instanceof Error ? error.message : "Proposal action failed"); }
-    finally { setBusy(false); }
-  }
-
-  function propose(overload: boolean) {
-    const id = `${overload ? "overload" : "demo"}-vm-${Date.now()}`;
-    void proposalAction("/proposals", { vms: [{ id, cpu_required: overload ? 100 : 2,
-      memory_required: overload ? 100 : 4, network_required: overload ? 100_000_000 : 100_000 }] });
-  }
-
-  const running = demo?.state === "RUNNING" || demo?.state === "STOPPING";
-  const decision = snapshot.decision?.decision ?? "WAITING";
-  const proposal = snapshot.proposal;
-  const observed = snapshot.metrics;
-  const chartData = snapshot.history.map(point => ({ ...point, epoch: Date.parse(point.timestamp) }));
-  const capacityRows: Array<[string, string, number | undefined, number | undefined, string]> = [
-    ["CPU", "cpu", snapshot.resources?.predicted_cpu, observed.cpu ?? undefined, "%"],
-    ["Memory", "memory", snapshot.resources?.predicted_memory, observed.memory ?? undefined, "%"],
-    ["Network", "network", snapshot.resources?.predicted_network, observed.network ?? undefined, "B/s"],
-  ];
-
-  return <div className="app-shell">
-    <header className="topbar"><div className="brand-mark">RP</div><div className="brand-copy"><span>RESOURCE PROVISIONING</span><strong>Operations Console</strong></div><div className="topbar-right"><span className={`connection ${backendOnline ? snapshot.errors.length ? "partial" : "online" : "offline"}`} />{!backendOnline ? "Backend offline" : snapshot.errors.length ? "Partial service" : "Live services"}</div></header>
-    <main>
-      <section className="hero"><div><span className="overline">ON-PREMISES INFRASTRUCTURE / DEMONSTRATION</span><h1>From live workload to a safe allocation decision.</h1><p>Observe service metrics, review model indicators, and approve a capacity-checked action against simulated hosts.</p></div><div className="hero-status"><span className="overline">CURRENT CAPACITY DECISION</span><strong className={`decision-badge ${decision.toLowerCase()}`}>{label(decision)}</strong><small>{snapshot.decision?.reason ?? "Waiting for a capacity response"}</small></div></section>
-
-      {!backendOnline && <Alert severity="error" className="service-alert">Backend unavailable. Start the Compose stack from the README, then check <code>http://localhost:3000/api/health</code>.</Alert>}
-      {snapshot.errors.length > 0 && backendOnline && <Alert severity="warning" className="service-alert">Live path is partial: {snapshot.errors.join(" | ")}. Capacity checks remain available when the decision engine responds.</Alert>}
-      {demoError && <Alert severity="warning" className="service-alert">Demo controls unavailable: {demoError}. Start or rebuild the workload service.</Alert>}
-
-      <section className="panel demo-panel"><div className="section-heading"><div><span className="overline">01 / CONTROL</span><h2>Demo Mode</h2><p>Bounded traffic presets send real HTTP requests to the workload service. Monitoring remains available without Demo Mode.</p></div><Chip label={demo ? label(demo.state) : "Connecting"} className={`demo-chip ${(demo?.state ?? "idle").toLowerCase()}`} /></div><div className="demo-actions"><Button variant="contained" disabled={busy || running || !!demoError} onClick={() => void demoAction("/demo/start", { scenario: "walkthrough" })}>Start Demo</Button><Button variant="outlined" disabled={busy || running || !!demoError} onClick={() => void demoAction("/demo/start", { scenario: "normal" })}>Run Normal Workload</Button><Button variant="outlined" disabled={busy || running || !!demoError} onClick={() => void demoAction("/demo/start", { scenario: "high" })}>Run High-Load</Button><Button color="warning" variant="outlined" disabled={busy || !running || !!demoError} onClick={() => void demoAction("/demo/stop")}>Stop Demo</Button><Button variant="text" disabled={busy || running || !!demoError} onClick={() => void demoAction("/demo/reset")}>Reset Simulated State</Button></div><div className="demo-readout"><span>Scenario <strong>{demo?.scenario ? label(demo.scenario) : "None"}</strong></span><span>Phase <strong>{demo?.phase ? label(demo.phase) : "—"}</strong></span><span>Successful requests <strong>{show(demo?.successful)}</strong></span><span>Failed requests <strong>{show(demo?.failed)}</strong></span></div>{demo?.error && <Alert severity="error">Workload scenario failed: {demo.error}</Alert>}<small className="disclaimer">Reset clears only the backend's simulated VM allocations and demo status. It does not erase Prometheus measurements or source datasets.</small></section>
-
-      <div className="section-heading section-break"><div><span className="overline">02 / OBSERVE</span><h2>Current measurements</h2><p>From the running workload and Prometheus. Last update: {time(observed.timestamp || null)}.</p></div><span className="section-tag">CURRENT</span></div>
-      <section className="metrics-grid"><MetricCard title="Request rate" value={observed.requestRate} unit="req/s" detail="30-second rolling rate" /><MetricCard title="CPU utilization" value={observed.cpu} unit="%" detail="Workload service" /><MetricCard title="Memory utilization" value={observed.memory} unit="%" detail="Workload service" /><MetricCard title="Network throughput" value={observed.network} unit="B/s" detail="Workload service" /><MetricCard title="Request latency" value={observed.latency} unit="ms" detail="30-second weighted mean" /></section>
-
-      <section className="main-grid"><Paper className="panel trend-panel"><div className="section-heading"><div><span className="overline">03 / FORECAST</span><h2>Workload over time</h2><p>Current rate and next-step forecast are aligned to the same five-second timeline.</p></div><Chip label={snapshot.prediction?.model?.toUpperCase() ?? "Waiting for forecast"} /></div>{chartData.length ? <ResponsiveContainer width="100%" height={260}><ComposedChart data={chartData}><CartesianGrid stroke="#29414c" strokeDasharray="3 5"/><XAxis dataKey="epoch" type="number" scale="time" domain={["dataMin", "dataMax"]} stroke="#92a7af" tickLine={false} tickFormatter={value => time(new Date(value).toISOString())}/><YAxis stroke="#92a7af" tickLine={false}/><Tooltip labelFormatter={value => time(new Date(Number(value)).toISOString())} contentStyle={{ background: "#172631", border: "1px solid #38515c", borderRadius: 10 }}/><Line name="Current request rate" type="linear" dataKey="actual" stroke="#53d8ce" strokeWidth={2} dot={false} connectNulls={false}/><Line name="Forecast request rate" type="linear" dataKey="predicted" stroke="#f3b877" strokeWidth={2} dot={false} connectNulls={true}/></ComposedChart></ResponsiveContainer> : <div className="empty-chart">{backendOnline ? "Waiting for request-rate samples. Start a workload to populate the chart." : "Connect the backend to view workload history."}</div>}<div className="forecast-strip"><span>Latest forecast for {time(snapshot.prediction?.target_timestamp ?? null)}</span><strong>{show(snapshot.prediction?.predicted_request_rate)} <small>req/s</small></strong></div></Paper>
-      <Paper className="panel model-panel"><div className="section-heading"><div><span className="overline">MODEL OUTPUT / INFORMATIONAL</span><h2>Resource indicators</h2><p>Predictions are not VM allocations and have not been validated on this live workload.</p></div></div><Table size="small"><TableHead><TableRow><TableCell>Resource</TableCell><TableCell align="right">Observed</TableCell><TableCell align="right">Next-step RF</TableCell></TableRow></TableHead><TableBody>{capacityRows.map(([name, , predicted, actual, unit]) => <TableRow key={name}><TableCell>{name}</TableCell><TableCell align="right">{show(actual)} {unit}</TableCell><TableCell align="right">{show(predicted)} {unit}</TableCell></TableRow>)}</TableBody></Table><p className="disclaimer">The saved RF artifacts did not beat a trailing-mean baseline in Phase 3. VM requests below use explicit vCPU, GiB, and B/s requirements.</p></Paper></section>
-
-      <div className="section-heading section-break"><div><span className="overline">04 / DECIDE</span><h2>Capacity and placement</h2><p>Decision engine checks the complete proposal against per-host safe limits before presenting it.</p></div><span className="section-tag">SIMULATED HOSTS</span></div>
-      <section className="main-grid"><Paper className={`panel decision-panel ${decision.toLowerCase()}`}><span className="overline">CAPACITY DECISION</span><strong className="decision-word">{label(decision)}</strong><p>{snapshot.decision?.reason ?? "No capacity decision yet. Check the decision-engine service."}</p><div className="capacity-grid">{(["cpu", "memory", "network"] as const).map(resource => <div key={resource}><span>{label(resource)} increment</span><strong>{show(snapshot.decision?.requested_increment?.[resource])} {snapshot.decision?.units?.[resource] ?? ""}</strong><small>Safe headroom {show(snapshot.decision?.safe_available_capacity?.[resource])} {snapshot.decision?.units?.[resource] ?? ""}</small></div>)}</div></Paper><Paper className="panel placement-panel"><span className="overline">PROPOSED PLACEMENT</span><h2>{snapshot.placement?.placements?.length ? `${snapshot.placement.placements.length} feasible assignment` : snapshot.placement?.feasible ? "No allocation requested" : "No feasible placement"}</h2>{snapshot.placement?.placements?.length ? snapshot.placement.placements.map(item => <div className="placement-item" key={item.vm_id}><div><strong>{item.vm_id}</strong><small>Requested increment</small></div><span>→</span><div><strong>{item.host_id}</strong><small>{show(item.increment.cpu)} vCPU · {show(item.increment.memory)} GiB · {show(item.increment.network)} B/s</small></div></div>) : <p className="muted">{snapshot.placement?.feasible ? "Create a proposal to see its placement." : "Unsafe plans are rejected as a whole and cannot be executed."}</p>}{!!snapshot.placement?.unplaced?.length && <Alert severity="error">Unplaced VM: {snapshot.placement.unplaced.join(", ")}</Alert>}</Paper></section>
-
-      <section className="panel provisioning-panel"><div className="section-heading"><div><span className="overline">05 / APPROVE AND VERIFY</span><h2>Simulated provisioning</h2><p>Operator approval is required. Only the in-memory simulated inventory changes; no real VM is created.</p></div><Chip label={proposal ? label(proposal.status) : "No proposal"} className={`proposal-chip ${(proposal?.status ?? "idle").toLowerCase()}`} /></div><div className="provision-actions"><Button variant="contained" disabled={busy || !backendOnline} onClick={() => propose(false)}>Propose 2 vCPU / 4 GiB VM</Button><Button variant="outlined" color="error" disabled={busy || !backendOnline} onClick={() => propose(true)}>Try Unsafe Allocation</Button>{proposal?.status === "PENDING_APPROVAL" && <><Button variant="contained" color="success" disabled={busy} onClick={() => void proposalAction(`/proposals/${proposal.id}/approve`, {})}>Approve &amp; Simulate</Button><Button variant="outlined" disabled={busy} onClick={() => void proposalAction(`/proposals/${proposal.id}/reject`, {})}>Reject Proposal</Button><Button variant="text" color="warning" disabled={busy} onClick={() => void proposalAction(`/proposals/${proposal.id}/approve`, { simulate_failure: true })}>Test Execution Failure</Button></>}</div>{actionError && <Alert severity="error">{actionError}</Alert>}{proposal ? <div className={`proposal-result ${proposal.status.toLowerCase()}`}><span className="overline">PROPOSAL #{proposal.id}</span><strong>{label(proposal.status)}</strong><p>{proposal.reason}</p><small>Decision: {proposal.decision.decision} · Planned host: {proposal.decision.placement.placements?.map(item => item.host_id).join(", ") || "none"}</small>{proposal.verification && <Alert severity={proposal.verification.passed ? "success" : "error"}>{proposal.verification.message}</Alert>}</div> : <div className="empty-inline">No proposal yet. Submit a safe or unsafe VM request to start the review.</div>}<p className="disclaimer">High traffic does not automatically request more VM resources. The unsafe allocation button submits an explicit demo-only request to exercise rejection.</p></section>
-
-      <div className="section-heading section-break"><div><span className="overline">06 / VERIFY</span><h2>Simulated infrastructure</h2><p>These bars reflect committed allocations, not pending recommendations.</p></div></div>
-      <section className="hosts-grid">{snapshot.hosts.length ? snapshot.hosts.map(host => <HostCard key={host.id} host={host} />) : <Paper className="panel empty-inline">Host inventory unavailable. Check the backend and decision engine.</Paper>}</section>
-
-      <section className="bottom-grid"><Paper className="panel"><div className="section-heading"><div><span className="overline">MODEL CONTEXT</span><h2>RF explanations</h2><p>Expand a resource to inspect feature contributions.</p></div></div>{["cpu", "memory", "network"].map(resource => <ExplainPanel key={resource} resource={resource} explanation={snapshot.explanation?.[resource]} />)}</Paper><Paper className="panel"><div className="section-heading"><div><span className="overline">SYSTEM ACTIVITY</span><h2>Event trail</h2><p>Current backend process · last 20 events</p></div></div>{snapshot.events.length ? snapshot.events.slice(0, 10).map((event, index) => <div className="event-row" key={`${event.timestamp}-${event.event_type}-${index}`}><time>{time(event.timestamp)}</time><div><strong>{label(event.event_type)}</strong><span>{event.message}</span></div></div>) : <div className="empty-inline">Events will appear as monitoring and decisions run.</div>}</Paper></section>
-      <footer><span>Workload telemetry · unvalidated model indicators · capacity-checked simulated actions</span><span>Refreshes every 5 seconds</span></footer>
+    const controller = new AbortController();
+    setError("");
+    load<Index>("index.json", controller.signal).then(setIndex).catch(e => { if (e.name !== "AbortError") setError(e.message); });
+    return () => controller.abort();
+  }, [retry]);
+  const timestamp = index?.series[selected]?.timestamp;
+  useEffect(() => {
+    if (timestamp === undefined) return;
+    const controller = new AbortController();
+    setSnapshot(null);
+    setError("");
+    load<Snapshot>("snapshots/" + timestamp + ".json", controller.signal).then(setSnapshot).catch(e => { if (e.name !== "AbortError") setError(e.message); });
+    return () => controller.abort();
+  }, [timestamp, retry]);
+  const point = index?.series[selected];
+  const ready = snapshot?.point.timestamp === timestamp ? snapshot : null;
+  const hosts = ready?.hosts.filter(h => !activeOnly || Number(h.after_cpu_mhz_fraction) > 0 || Number(h.after_memory_kb_fraction) > 0) ?? [];
+  const placements = ready?.placements.filter(p => (p.host_id + " " + p.synthetic_vm_id).toLowerCase().includes(filter.toLowerCase())) ?? [];
+  const origin = ready?.origin;
+  const chart = index?.series.slice(Math.max(0, selected - range + 1), selected + 1) ?? [];
+  return <div className="shell">
+    <header className="topbar"><a className="brand" href="#overview"><span className="brand-icon">B</span><span>Bitbrains <b>Provisioning</b></span></a><span className="experiment-label">Saved experiment · five-minute forecasts</span></header>
+    <main id="overview">
+      <div className="intro"><div><span className="eyebrow">ON-PREMISES RESOURCE PROVISIONING</span><h1>Workload to placement</h1><p>Explore the Bitbrains trace, LSTM forecasts, VM-count estimates, and capacity-aware placement.</p></div><a className="text-link" href={import.meta.env.BASE_URL + "pipeline/shap-summary.png"} target="_blank" rel="noreferrer">Open SHAP summary plot</a></div>
+      <div className="provenance"><span><i className="dot real" />Real infrastructure telemetry</span><span><i className="dot synthetic" />Simulated traffic, VM demands and hosts</span><span><i className="dot derived" />Rule-derived required VM count</span></div>
+      {error && <div className="error" role="alert">{error} <button onClick={() => setRetry(retry + 1)}>Retry</button></div>}
+      {!index && !error && <p role="status">Loading experiment results…</p>}
+      {index && point && <>
+        <section className="timeline" aria-label="Select experiment timestamp"><div className="timeline-heading"><div><span className="eyebrow">TARGET TIME</span><strong>{date(point.timestamp)}</strong></div><div className="timeline-actions"><button disabled={selected === 0} onClick={() => setSelected(selected - 1)}>Previous</button><button disabled={selected === index.series.length - 1} onClick={() => setSelected(selected + 1)}>Next</button><select aria-label="Choose forecast timestamp" value={selected} onChange={e => setSelected(Number(e.target.value))}>{index.series.map((p, i) => <option key={p.timestamp} value={i}>{date(p.timestamp)}</option>)}</select></div></div><input aria-label="Forecast timeline" type="range" min="0" max={index.series.length - 1} value={selected} onChange={e => setSelected(Number(e.target.value))}/><div className="timeline-foot"><span>{date(index.series[0].timestamp)}</span><span>Forecast {selected + 1} of {index.series.length}</span><span>{date(index.series[index.series.length - 1].timestamp)}</span></div></section>
+        {!ready && !error && <p role="status">Loading selected decision…</p>}
+        <section className="panel" aria-labelledby="infra-title"><div className="panel-heading"><div><h2 id="infra-title">Infrastructure monitoring</h2><p>Real fleet measurements at forecast origin {date(point.timestamp - 300)}.</p></div><span className="tag">Bitbrains fastStorage</span></div><div className="stats">
+          <Card label="Observed trace VMs" value={origin ? fmt(origin.observed_vm_rows, 0) : "—"} detail="VM rows present at origin"/>
+          <Card label="CPU usage" value={origin ? fmt(origin.cpu_usage_mhz_real_sum / 1000) + " GHz" : "—"} detail="Sum of real CPU usage"/>
+          <Card label="Memory usage" value={origin ? fmt(origin.memory_usage_kb_real_sum / 1000000) + " GB" : "—"} detail="Source KB at 10⁶ KB/GB"/>
+          <Card label="Network throughput" value={origin ? fmt((origin.network_received_kb_per_s_real_sum + origin.network_transmitted_kb_per_s_real_sum) / 1000) + " MB/s" : "—"} detail="Real received + transmitted"/>
+          <Card label="Disk throughput" value={origin ? fmt((origin.disk_read_kb_per_s_real_sum + origin.disk_write_kb_per_s_real_sum) / 1000) + " MB/s" : "—"} detail="Real reads + writes"/>
+        </div></section>
+        <div className="grid">
+          <section className="panel" aria-labelledby="forecast-title"><div className="panel-heading"><div><h2 id="forecast-title">Workload prediction</h2><p>Simulated fleet requests per second · five-minute-ahead residual LSTM.</p></div><select aria-label="Chart history length" value={range} onChange={e => setRange(Number(e.target.value))}><option value="48">Last 4 hours</option><option value="288">Last 24 hours</option><option value="1295">All history</option></select></div>
+            <ResponsiveContainer width="100%" height={300}><ComposedChart data={chart} margin={{ top: 10, right: 12, bottom: 8, left: 4 }}><CartesianGrid stroke="#e3e9ef" vertical={false}/><XAxis dataKey="timestamp" type="number" domain={["dataMin", "dataMax"]} tickFormatter={short} minTickGap={40}/><YAxis width={65}/><Tooltip labelFormatter={t => date(Number(t))} formatter={(n: number) => fmt(n, 2) + " req/s"}/><Legend/><Line type="linear" dataKey="actual" name="Actual simulated" stroke="#233b61" strokeWidth={2} dot={chart.length === 1} isAnimationActive={false}/><Line type="linear" dataKey="forecast" name="LSTM forecast" stroke="#008577" strokeWidth={2} dot={chart.length === 1} isAnimationActive={false}/><Line type="linear" dataKey="baseline" name="Last value" stroke="#c18943" strokeDasharray="4 4" dot={chart.length === 1} isAnimationActive={false}/></ComposedChart></ResponsiveContainer>
+            <div className="compact-stats"><Card label="Actual simulated" value={fmt(point.actual) + " req/s"} detail="Target interval"/><Card label="LSTM forecast" value={fmt(point.forecast) + " req/s"} detail="Previous 12 observations"/></div><MetricTable scores={index.lstmMetrics.metrics} name="LSTM"/>
+          </section>
+          <section className="panel" aria-labelledby="vm-title"><div className="panel-heading"><div><h2 id="vm-title">VM requirement</h2><p>RF estimate and rule-derived target.</p></div></div><div className="requirement"><strong>{point.requested}</strong><span>VMs requested for placement</span><small>Ceiling of RF estimate {fmt(point.rf, 2)}</small></div><div className="comparison"><span>Rule-derived target</span><b>{point.target} VMs</b></div><div className="comparison"><span>RF absolute error</span><b>{fmt(Math.abs(point.rf - point.target), 2)} VMs</b></div><p className="note">Target = ceil(simulated requests ÷ 70 req/s). The last-value rule has lower test MAE than the RF.</p><MetricTable scores={index.rfMetrics.metrics} name="VM count"/></section>
+        </div>
+        <section className="panel" aria-labelledby="host-title"><div className="panel-heading"><div><h2 id="host-title">Host capacity</h2><p>{point.activeHosts} of {index.hostCapacities.length} synthetic hosts active · 85% safe capacity ceiling.</p></div><label className="check"><input type="checkbox" checked={activeOnly} onChange={e => setActiveOnly(e.target.checked)}/>Active hosts only</label></div>
+          <div className="table-scroll host-table"><table><thead><tr><th>Host</th><th>CPU capacity</th><th>Memory capacity</th><th>Network capacity</th><th>Storage capacity</th><th>CPU use</th><th>Memory use</th><th>Network use</th><th>Storage use</th></tr></thead><tbody>{hosts.map(h => { const c = index.hostCapacities.find(c => c.host_id === h.host_id)!; return <tr key={h.host_id}><td>{h.host_id}<small className="cell-small">{c.host_profile_synthetic}</small></td><td>{fmt(Number(c.cpu_mhz_capacity_synthetic) / 1000)} GHz</td><td>{fmt(Number(c.memory_kb_capacity_synthetic) / 1000000)} GB</td><td>{fmt(Number(c.network_kb_per_s_capacity_synthetic) / 1000)} MB/s</td><td>{fmt(Number(c.storage_gb_capacity_synthetic), 0)} GB</td>{["cpu_mhz", "memory_kb", "network_kb_s", "storage_gb"].map(r => <td key={r}><div className="util"><span>{fmt(Number(h["after_" + r + "_fraction"]) * 100)}%</span><meter min="0" max="1" high={0.85} value={Number(h["after_" + r + "_fraction"])} aria-label={h.host_id + " " + r + " utilization"}/></div></td>)}</tr>; })}</tbody></table></div><p className="note">Each snapshot starts with empty synthetic hosts. Demand includes a 10% buffer and 20 GB assumed storage per VM.</p>
+        </section>
+        <div className="grid lower-grid"><section className="panel" aria-labelledby="placement-title"><div className="panel-heading"><div><h2 id="placement-title">VM placement</h2><p>Multi-dimensional Best-Fit Decreasing.</p></div><span className={point.rejected ? "status warning" : "status"}>{point.rejected ? point.rejected + " rejected" : "All " + point.placed + " placed"}</span></div><input className="search" aria-label="Filter VM placements" placeholder="Filter by VM or host ID" value={filter} onChange={e => setFilter(e.target.value)}/><div className="table-scroll placement-table"><table><thead><tr><th>Synthetic VM</th><th>Host</th><th>CPU demand</th><th>Memory demand</th><th>Status</th></tr></thead><tbody>{placements.map(p => <tr key={p.synthetic_vm_id}><td>VM {p.synthetic_vm_id}</td><td>{p.host_id || "Unassigned"}</td><td>{fmt(p.synthetic_demand_cpu_mhz / 1000)} GHz</td><td>{fmt(p.synthetic_demand_memory_kb / 1000000)} GB</td><td>{p.status.replace(/_/g, " ")}</td></tr>)}</tbody></table>{ready && placements.length === 0 && <p className="note">No matching placements.</p>}</div></section>
+          <section className="panel" aria-labelledby="shap-title"><div className="panel-heading"><div><h2 id="shap-title">SHAP explanation</h2><p>Contributions to this continuous RF VM-count estimate.</p></div></div><div className="comparison"><span>Reference prediction</span><b>{fmt(index.shapManifest.base_value_vms, 2)} VMs</b></div><div className="shap-list">{ready?.shap.map(f => <div className="shap-row" key={f.name}><div><span>{labels[f.name] ?? f.name}</span><small>Input {fmt(f.value, 2)}</small></div><b className={f.contribution >= 0 ? "positive" : "negative"}>{f.contribution >= 0 ? "+" : ""}{fmt(f.contribution, 3)} VMs</b><div className="shap-track"><i style={{ width: Math.min(100, Math.abs(f.contribution) / Math.max(...ready.shap.map(x => Math.abs(x.contribution)), 1) * 100) + "%", background: f.contribution >= 0 ? "#ad6143" : "#008577" }}/></div></div>)}</div><p className="note">Reference + contributions = {ready ? fmt(ready.shap[0].base + ready.shap.reduce((sum, f) => sum + f.contribution, 0), 3) : "—"} VMs. Contributions explain model behavior with correlated inputs.</p></section></div>
+        <footer>Bitbrains GWA-T-12 fastStorage · August–September 2013 · saved test-period replay · UTC</footer>
+      </>}
     </main>
-    {busy && <Box className="busy-indicator"><CircularProgress size={16} /> Processing action…</Box>}
   </div>;
 }

@@ -31,8 +31,8 @@ async def run(args: argparse.Namespace) -> None:
                 successful += int(ok)
                 failed += int(not ok)
             await asyncio.sleep(max(0, 0.1 - (time.perf_counter() - batch_started)))
-    average = sum(latencies) / len(latencies) if latencies else 0
-    print(f"{datetime.now(timezone.utc).isoformat()} requests={sent} successful={successful} failed={failed} average_latency={average:.4f}s")
+    average = f"{sum(latencies) / len(latencies):.4f}s" if latencies else "unavailable"
+    print(f"{datetime.now(timezone.utc).isoformat()} requests={sent} successful={successful} failed={failed} average_latency={average}")
 
 
 async def send(client: httpx.AsyncClient, url: str) -> tuple[float, bool]:

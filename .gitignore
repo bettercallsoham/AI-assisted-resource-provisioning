@@ -1,4 +1,5 @@
 node_modules/
+.venv/
 dist/
 __pycache__/
 .pytest_cache/
@@ -8,3 +9,25 @@ ml-service/models/*
 .env
 *.tsbuildinfo
 copilot-instructions.md
+
+# Local datasets and generated preprocessing/augmentation output
+/fastStorage/
+/data/processed/
+/data/synthetic/
+
+# Locally trained model binaries and temporary artifacts
+/models/
+/tmp/
+*.log
+.env.*
+!.env.example
+
+# Generated dashboard data (rebuild with src/dashboard/export_data.py)
+/dashboard/public/pipeline/
+
+# Internal development notes and reference material
+/projectDescription.md
+/PROJECT_DESCRIPTION.md
+/PHASE_OUTPUT.md
+/documentation.md
+/Survey_paper.pdf

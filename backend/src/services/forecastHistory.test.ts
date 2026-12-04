@@ -1,21 +1,41 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mergeForecastHistory } from "./forecastHistory.js";
+import { buildHistory } from "./orchestration.js";
 
-test("forecast is plotted at its five-second target and matched to the later observation", () => {
-  const origin = "2026-10-27T05:00:00Z";
-  const target = "2026-10-27T05:00:05Z";
-  const forecast = { origin_timestamp: origin, target_timestamp: target, predicted_request_rate: 8 };
-  const issued = mergeForecastHistory([], [{ timestamp: origin, value: 4 }], forecast);
-  assert.deepEqual(issued.map(point => [point.actual, point.predicted]), [[4, null], [null, 8]]);
-  const realized = mergeForecastHistory(issued, [{ timestamp: target, value: 9 }], null);
-  assert.deepEqual(realized.map(point => [point.actual, point.predicted]), [[4, null], [9, 8]]);
-  assert.deepEqual(mergeForecastHistory(realized, [{ timestamp: target, value: 9 }], null), realized);
+function live() {
+  const start = Date.parse("2026-10-27T05:00:00Z");
+  const request_history = Array.from({ length: 14 }, (_, index) => ({ timestamp: new Date(start + index * 5000).toISOString(), value: index + 1 }));
+  return { current_metrics: null, request_history,
+    historical_predictions: [
+      { timestamp: request_history[12].timestamp, predicted: 12.5, baseline: 6.5 },
+      { timestamp: request_history[13].timestamp, predicted: 13.5, baseline: 7.5 },
+    ],
+    predicted_workload: { origin_timestamp: request_history[13].timestamp,
+      target_timestamp: new Date(start + 14 * 5000).toISOString(), predicted_request_rate: 14.5,
+      baseline_request_rate: 8.5, model: "lstm" }, resources: null, explanation: null, errors: [] };
+}
+
+test("historical predictions align with observed targets and future stays future", () => {
+  const points = buildHistory(live());
+  assert.equal(points[11].historical, null, "no prediction before 12 inputs");
+  assert.deepEqual([points[12].actual, points[12].historical], [13, 12.5]);
+  assert.deepEqual([points[13].actual, points[13].historical], [14, 13.5]);
+  assert.deepEqual([points[14].actual, points[14].future, points[14].baseline], [null, 14.5, 8.5]);
 });
 
-test("rejects a forecast with a wrong horizon", () => {
-  assert.throws(() => mergeForecastHistory([], [], {
-    origin_timestamp: "2026-10-27T05:00:00Z", target_timestamp: "2026-10-27T05:00:00Z",
-    predicted_request_rate: 8,
-  }), /five seconds/);
+test("missing intervals remain explicit gaps", () => {
+  const response = live();
+  response.request_history.splice(6, 1);
+  const points = buildHistory(response);
+  assert.equal(points[6].actual, null);
+  assert.equal(points[6].historical, null);
+});
+
+test("rejects invalid future timestamp and prediction", () => {
+  const response = live();
+  response.predicted_workload.target_timestamp = response.predicted_workload.origin_timestamp;
+  assert.throws(() => buildHistory(response), /future forecast alignment/);
+  response.predicted_workload.target_timestamp = "2026-10-27T05:01:10Z";
+  response.predicted_workload.predicted_request_rate = Number.NaN;
+  assert.throws(() => buildHistory(response), /future forecast alignment/);
 });

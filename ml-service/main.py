@@ -1,10 +1,11 @@
 import os
 from pathlib import Path
+from typing import Annotated
 
 import joblib
 import numpy as np
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, FiniteFloat
 
 from preprocessing import FEATURES
 from prediction.lstm_predictor import LSTMPredictor
@@ -15,20 +16,24 @@ from training.train_lstm import train as train_lstm_model
 ROOT = Path(__file__).parent
 MODEL_DIR = ROOT / "models"
 MODEL_DIR.mkdir(exist_ok=True)
-app = FastAPI(title="AI Provisioning ML Service")
+app = FastAPI(title="Workload Forecasting ML Service")
 
 
 class WorkloadRequest(BaseModel):
-    history: list[float] = Field(min_length=12)
+    history: list[Annotated[FiniteFloat, Field(ge=0)]] = Field(min_length=12, max_length=12)
+
+
+class WorkloadBatchRequest(BaseModel):
+    histories: list[list[Annotated[FiniteFloat, Field(ge=0)]]] = Field(min_length=1, max_length=40)
 
 
 class ResourceRequest(BaseModel):
-    predicted_request_rate: float
-    current_request_rate: float
-    cpu_utilization: float
-    memory_utilization: float
-    network_throughput: float
-    response_latency: float
+    predicted_request_rate: FiniteFloat = Field(ge=0)
+    current_request_rate: FiniteFloat = Field(ge=0)
+    cpu_utilization: FiniteFloat = Field(ge=0)
+    memory_utilization: FiniteFloat = Field(ge=0)
+    network_throughput: FiniteFloat = Field(ge=0)
+    response_latency: FiniteFloat = Field(ge=0)
 
 
 def resource_features(request: ResourceRequest) -> np.ndarray:
@@ -57,7 +62,23 @@ def predict_workload(request: WorkloadRequest) -> dict:
         prediction = LSTMPredictor(model_path, scaler_path).predict(request.history)
     except Exception as error:
         raise HTTPException(500, f"Unable to predict with LSTM model: {error}") from error
-    return {"predicted_request_rate": round(max(0, prediction), 3), "model": "lstm"}
+    return {"predicted_request_rate": round(prediction, 3), "model": "lstm"}
+
+
+@app.post("/predict/workload/batch")
+def predict_workload_batch(request: WorkloadBatchRequest) -> dict:
+    if any(len(history) != 12 for history in request.histories):
+        raise HTTPException(422, "Every history must contain exactly 12 observations")
+    model_path = MODEL_DIR / "lstm_model.keras"
+    scaler_path = MODEL_DIR / "lstm_scaler.joblib"
+    if not model_path.exists() or not scaler_path.exists():
+        raise HTTPException(503, "LSTM model and scaler are unavailable")
+    try:
+        predictor = LSTMPredictor(model_path, scaler_path)
+        values = predictor.predict_many(np.asarray(request.histories, dtype=float))
+    except Exception as error:
+        raise HTTPException(500, f"Unable to predict LSTM history: {error}") from error
+    return {"predicted_request_rates": [round(float(value), 3) for value in values], "model": "lstm"}
 
 
 @app.post("/predict/resources")

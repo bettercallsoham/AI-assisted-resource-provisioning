@@ -5,11 +5,22 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from app import DemoController
+from app import DemoController, demo, work
 from fastapi import HTTPException
 
 
 class DemoControllerTests(unittest.IsolatedAsyncioTestCase):
+    async def test_real_work_is_measured_while_scenario_controller_runs(self):
+        previous = demo.state
+        demo.state = {**demo._idle(), "state": "RUNNING", "phase": "normal"}
+        try:
+            with patch("app.requests_total") as counter, patch("app.request_latency") as latency:
+                self.assertEqual(work(iterations=1)["status"], "completed")
+                counter.labels.return_value.inc.assert_called_once_with()
+                latency.labels.return_value.observe.assert_called_once()
+        finally:
+            demo.state = previous
+
     async def test_start_is_idempotent_duplicate_scenarios_are_blocked_and_stop_is_safe(self):
         async def waiting_run(url, phases, stop, on_event):
             on_event({"event": "phase_start", "phase": "normal"})

@@ -1,0 +1,20 @@
+{
+  "snapshots": 1295,
+  "requested_vm_instances": 48148,
+  "placed_vm_instances": 48148,
+  "rejected_vm_instances": 0,
+  "capacity_violations": 0,
+  "min_active_hosts": 2,
+  "max_active_hosts": 37,
+  "mean_active_hosts": 14.492664092664093,
+  "safe_capacity_fraction": 0.85,
+  "demand_buffer_fraction": 0.1,
+  "demand_ratio_clamp": [
+    0.5,
+    2.0
+  ],
+  "scoring": "Minimize sum of squared post-placement residual/safe-capacity over CPU, RAM, network. Square root omitted because argmin is identical.",
+  "policy": "Feasible active hosts first, then inactive hosts. Descending dominant normalized demand, stable VM and host ID ties.",
+  "simulation": "Independent snapshots start with empty synthetic hosts. Demand vectors partition current real fleet sums scaled by forecast/current simulated traffic and buffer. Rotating 0.5/1/1.5 weights create synthetic resource profiles. Storage is an assumed 20 GB per VM.",
+  "limitations": "Disk throughput is excluded because host disk I/O capacity is unavailable. Storage capacity is a separate feasibility constraint. Snapshot results measure packing under these assumptions. Energy, SLA and migration outcomes require additional models."
+}

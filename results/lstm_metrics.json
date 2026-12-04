@@ -1,0 +1,34 @@
+{
+  "target": "next five-minute fleet request rate, simulated from real Bitbrains CPU/network telemetry",
+  "target_unit": "simulated req/s",
+  "test_rows": 1295,
+  "test_first_timestamp_seconds": 1378518646,
+  "test_last_timestamp_seconds": 1378906846,
+  "epochs_run": 38,
+  "best_epoch": 30,
+  "metrics": {
+    "lstm": {
+      "mae": 193.9018795254946,
+      "mse": 92075.77476249804,
+      "rmse": 303.4399030491838,
+      "r2": 0.8376827279870681
+    },
+    "naive_last_value": {
+      "mae": 181.019204877644,
+      "mse": 101720.43973160115,
+      "rmse": 318.9364195754401,
+      "r2": 0.8206804740141683
+    },
+    "naive_trailing_12_mean": {
+      "mae": 397.02078217017396,
+      "mse": 295855.6992949922,
+      "rmse": 543.9261891975714,
+      "r2": 0.47844598491936075
+    }
+  },
+  "best_baseline_by_mae": "naive_last_value",
+  "mae_improvement_vs_best_baseline_percent": -7.116744688254683,
+  "model_path": "models\\lstm_workload.pt",
+  "test_predictions_path": "results\\lstm_test_predictions.csv",
+  "all_scores_are_on_synthetic_target": true
+}

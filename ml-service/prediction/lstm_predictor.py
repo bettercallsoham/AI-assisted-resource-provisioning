@@ -20,16 +20,19 @@ class LSTMPredictor:
         values = np.asarray(history, dtype=float)
         if values.ndim != 1 or len(values) < self.window:
             raise ValueError(f"history must contain at least {self.window} request-rate values")
-        scaled = self.scaler.transform(values[-self.window:].reshape(-1, 1))
-        predicted_scaled = self.model.predict(scaled.reshape(1, self.window, 1), verbose=0)
-        return float(self.scaler.inverse_transform(predicted_scaled)[0, 0])
+        return float(self.predict_many(values[-self.window:].reshape(1, self.window))[0])
 
     def predict_many(self, histories: np.ndarray) -> np.ndarray:
         if histories.ndim != 2 or histories.shape[1] != self.window:
             raise ValueError(f"histories must have shape (n, {self.window})")
+        if not np.isfinite(histories).all() or (histories < 0).any():
+            raise ValueError("histories must contain finite, non-negative request rates")
         scaled = self.scaler.transform(histories.reshape(-1, 1)).reshape(histories.shape)
         predicted_scaled = self.model.predict(scaled[..., None], verbose=0)
-        return self.scaler.inverse_transform(predicted_scaled).ravel()
+        predictions = self.scaler.inverse_transform(predicted_scaled).ravel()
+        if not np.isfinite(predictions).all() or (predictions < 0).any():
+            raise ValueError("LSTM returned an invalid request-rate prediction")
+        return predictions
 
 
 def predict_request_rate(history: list[float]) -> float:

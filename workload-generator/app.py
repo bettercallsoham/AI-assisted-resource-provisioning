@@ -10,11 +10,10 @@ import psutil
 from fastapi.responses import Response
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 from pydantic import BaseModel
-from metric_semantics import effective_memory_limit, non_loopback_bytes
+from metric_semantics import counter_bytes_per_second, effective_memory_limit, non_loopback_bytes
 from scenarios import Phase, run_phases
-from demo_measurements import projected_request_rate, resource_readings, traffic_readings
 
-app = FastAPI(title="AI Provisioning Workload")
+app = FastAPI(title="Workload Telemetry Generator")
 requests_total = Counter("workload_requests_total", "Workload request-rate series", ["endpoint", "status"])
 request_latency = Histogram("workload_request_latency_seconds", "Workload latency series", ["endpoint"])
 cpu_utilization = Gauge("workload_cpu_utilization_percent", "Workload CPU utilization")
@@ -43,7 +42,6 @@ class DemoController:
 		self.lock = asyncio.Lock()
 		self.task: asyncio.Task | None = None
 		self.stop_event: asyncio.Event | None = None
-		self.sample_time: float | None = None
 		self.state = self._idle()
 
 	@staticmethod
@@ -62,7 +60,6 @@ class DemoController:
 					return self.status()
 				raise HTTPException(409, "A workload scenario is already running; stop it first")
 			self.stop_event = asyncio.Event()
-			self.sample_time = time.monotonic()
 			self.state = {**self._idle(), "state": "RUNNING", "scenario": scenario,
 			              "started_at": datetime.now(timezone.utc).isoformat()}
 			self.task = asyncio.create_task(self._run(scenario, self.stop_event))
@@ -109,7 +106,6 @@ class DemoController:
 			if self.task and not self.task.done():
 				raise HTTPException(409, "Stop the workload before resetting demo status")
 			self.state = self._idle()
-			self.sample_time = None
 			return self.status()
 
 
@@ -135,22 +131,9 @@ def update_resource_metrics() -> None:
 	limit = memory_limit()
 	process_memory = rss / limit * 100
 	current_network_bytes = non_loopback_bytes(psutil.net_io_counters(pernic=True))
-	if last_network_time is None or now <= last_network_time:
-		throughput = 0.0
-	else:
-		throughput = max(0.0, (current_network_bytes - last_network_bytes) / (now - last_network_time))
+	throughput = counter_bytes_per_second(last_network_bytes, last_network_time, current_network_bytes, now)
 	last_network_bytes = current_network_bytes
 	last_network_time = now
-	if demo.state["state"] in ("RUNNING", "STOPPING") and demo.state["phase"]:
-		elapsed = max(0.0, time.time() - datetime.fromisoformat(demo.state["started_at"]).timestamp())
-		process_cpu, process_memory, throughput = resource_readings(demo.state["phase"], elapsed)
-		rate, latency_ms = traffic_readings(demo.state["phase"], elapsed)
-		interval = max(0.0, min(10.0, now - (demo.sample_time or now)))
-		demo.sample_time = now
-		if interval:
-			requests_total.labels("work", "success").inc(rate * interval)
-			for _ in range(round(rate * interval)):
-				request_latency.labels("work").observe(latency_ms / 1000)
 	cpu_utilization.set(process_cpu)
 	memory_utilization.set(process_memory)
 	memory_limit_bytes.set(limit)
@@ -171,19 +154,6 @@ def health() -> dict:
 @app.get("/demo/status")
 def demo_status() -> dict:
 	return demo.status()
-
-
-@app.get("/demo/forecast")
-def demo_forecast(target_timestamp: str) -> dict:
-	state = demo.status()
-	if state["state"] != "RUNNING" or not state["started_at"] or not state["scenario"]:
-		return {"active": False}
-	try:
-		target = datetime.fromisoformat(target_timestamp.replace("Z", "+00:00"))
-		elapsed = (target - datetime.fromisoformat(state["started_at"])).total_seconds()
-	except ValueError as error:
-		raise HTTPException(422, "Invalid forecast target timestamp") from error
-	return {"active": True, "predicted_request_rate": round(projected_request_rate(state["scenario"], elapsed), 3), "model": "scenario"}
 
 
 @app.post("/demo/start")
@@ -207,9 +177,8 @@ def work(iterations: int = 120_000) -> dict:
 	try:
 		value = sum(math.sqrt(number) for number in range(max(1, min(iterations, 2_000_000))))
 		elapsed = time.perf_counter() - started
-		if demo.state["state"] not in ("RUNNING", "STOPPING"):
-			requests_total.labels("work", "success").inc()
-			request_latency.labels("work").observe(elapsed)
+		requests_total.labels("work", "success").inc()
+		request_latency.labels("work").observe(elapsed)
 		return {"status": "completed", "processing_time": elapsed, "result": round(value, 2), "timestamp": datetime.now(timezone.utc).isoformat()}
 	except Exception:
 		requests_total.labels("work", "error").inc()
