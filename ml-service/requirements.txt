@@ -1,8 +1,8 @@
-fastapi==0.115.6
-uvicorn==0.34.0
-numpy==2.0.2
-pandas==2.2.3
-scikit-learn==1.6.1
-joblib==1.4.2
-tensorflow-cpu==2.18.0
-shap==0.52.0
+# Executed standalone pipeline environment, Python 3.13.
+numpy==2.5.5
+torch==2.15.0
+scikit-learn==1.9.1
+joblib==1.6.0
+shap==0.54.1
+matplotlib==3.11.2
+pandas==3.1.2

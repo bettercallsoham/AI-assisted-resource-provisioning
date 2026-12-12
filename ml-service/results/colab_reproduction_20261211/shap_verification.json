@@ -1,0 +1,14 @@
+{
+  "method": "Exact empirical interventional enumeration",
+  "library": "shap.ExactExplainer",
+  "max_difference": 1.7763568394002505e-15,
+  "max_additivity_error": 1.7763568394002505e-15,
+  "features": [
+    "Latest received RPS",
+    "3-second mean RPS",
+    "12-second mean RPS",
+    "Recent RPS change",
+    "Recent p95 latency (ms)"
+  ],
+  "background_rows": 20
+}

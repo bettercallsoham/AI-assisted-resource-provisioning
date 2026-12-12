@@ -1,0 +1,2138 @@
+[
+  {
+    "ready": true,
+    "origin_timestamp": 1797012719,
+    "target_timestamp": 1797012721,
+    "lstm": [
+      1.3375771045684814,
+      2.2075302600860596,
+      1.7576228380203247
+    ],
+    "random_forest": [
+      3.752645502645502,
+      4.488767195767196,
+      5.521065476190476
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 1.3375771045684814,
+      "additivity_error": 2.384185799897409e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 0.0833333358168602,
+          "contribution_rps": -6.770185707343948
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 0.0833333358168602,
+          "contribution_rps": -1.0042574637466002
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 3.4205992221832275,
+          "contribution_rps": -0.08943091664049334
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 3.752645502645502,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 1.0,
+          "contribution_rps": -5.40655338128307
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.3333333432674408,
+          "contribution_rps": -1.315028993055555
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 0.0833333358168602,
+          "contribution_rps": 0.03600807153880079
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 0.8004209628527335
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 13.68239688873291,
+          "contribution_rps": 0.5051192791005285
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012720.828417,
+    "issued_at_app_clock": 1797012720.897639,
+    "issued_at_monotonic": 6169.204728345
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012741,
+    "target_timestamp": 1797012743,
+    "lstm": [
+      7.3708953857421875,
+      8.379804611206055,
+      9.661154747009277
+    ],
+    "random_forest": [
+      7.723611111111111,
+      8.758402777777777,
+      10.212540674603174
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 7.3708953857421875,
+      "additivity_error": 0.0,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 3.8333332538604736,
+          "contribution_rps": -1.708207748002476
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 3.8333332538604736,
+          "contribution_rps": -0.14659111864036944
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 71.0490493774414,
+          "contribution_rps": 0.0242430600855088
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 7.723611111111111,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 6.0,
+          "contribution_rps": -2.8769052634479726
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 6.0,
+          "contribution_rps": -0.025941418650794495
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 3.8333332538604736,
+          "contribution_rps": 0.26302037312610244
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 2.0,
+          "contribution_rps": 1.3486670194003523
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 54.97169876098633,
+          "contribution_rps": -0.11790916280864273
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012742.524426,
+    "issued_at_app_clock": 1797012742.6069262,
+    "issued_at_monotonic": 6190.914007063
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012742,
+    "target_timestamp": 1797012744,
+    "lstm": [
+      9.332581520080566,
+      10.34541130065918,
+      11.634239196777344
+    ],
+    "random_forest": [
+      9.126865079365079,
+      10.28806349206349,
+      11.398915674603177
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 9.332581520080566,
+      "additivity_error": 0.0,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 4.25,
+          "contribution_rps": 0.2070756256580359
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 4.25,
+          "contribution_rps": -0.09455651044845612
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 69.81771850585938,
+          "contribution_rps": 0.018611212571462293
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 9.126865079365079,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 8.0,
+          "contribution_rps": -0.33558603119488506
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 6.666666507720947,
+          "contribution_rps": -0.4989185929232808
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 4.25,
+          "contribution_rps": 0.20382643298059894
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 2.0,
+          "contribution_rps": 1.0189599206349207
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 51.41904830932617,
+          "contribution_rps": -0.3940962136243402
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012743.5366411,
+    "issued_at_app_clock": 1797012743.6191404,
+    "issued_at_monotonic": 6191.926222031
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012747,
+    "target_timestamp": 1797012749,
+    "lstm": [
+      11.993192672729492,
+      12.871044158935547,
+      13.313881874084473
+    ],
+    "random_forest": [
+      12.257222222222223,
+      12.833416666666665,
+      13.11443055555555
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 11.993192672729492,
+      "additivity_error": 9.5367431640625e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 7.166666507720947,
+          "contribution_rps": 2.638419532113605
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 7.166666507720947,
+          "contribution_rps": 0.11098660363091402
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 59.019283294677734,
+          "contribution_rps": 0.04233534468544894
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 12.257222222222223,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 11.0,
+          "contribution_rps": 1.8518592757936525
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 10.666666984558105,
+          "contribution_rps": 0.011491440696648418
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 7.166666507720947,
+          "contribution_rps": 0.2830509782848333
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 2.0,
+          "contribution_rps": 0.8580379161155205
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 81.4130630493164,
+          "contribution_rps": 0.12010304783950553
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012748.71908,
+    "issued_at_app_clock": 1797012748.80158,
+    "issued_at_monotonic": 6197.108661022
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012748,
+    "target_timestamp": 1797012750,
+    "lstm": [
+      12.947265625,
+      13.70173454284668,
+      14.107946395874023
+    ],
+    "random_forest": [
+      13.262169312169313,
+      13.604038359788364,
+      13.807793650793647
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 12.947265625,
+      "additivity_error": 0.0,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 8.0,
+          "contribution_rps": 3.4846577445666
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 8.0,
+          "contribution_rps": 0.23770760496457388
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 55.45493698120117,
+          "contribution_rps": 0.023449083169301943
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 13.262169312169313,
+      "additivity_error": 5.329070518200751e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 12.0,
+          "contribution_rps": 2.6093193424823653
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 11.333333015441895,
+          "contribution_rps": 0.19156118551587142
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 8.0,
+          "contribution_rps": 0.4364749173280421
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 2.0,
+          "contribution_rps": 0.7840410411155188
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 91.05655670166016,
+          "contribution_rps": 0.10809326223544918
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012749.4314392,
+    "issued_at_app_clock": 1797012749.5139332,
+    "issued_at_monotonic": 6197.821020192
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012749,
+    "target_timestamp": 1797012751,
+    "lstm": [
+      14.855978012084961,
+      15.585214614868164,
+      15.932698249816895
+    ],
+    "random_forest": [
+      13.906117724867727,
+      14.188633597883607,
+      14.295340277777775
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 14.855978012084961,
+      "additivity_error": 0.0,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 8.833333015441895,
+          "contribution_rps": 5.310911905434397
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 8.75,
+          "contribution_rps": 0.3323518153693943
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 55.3162841796875,
+          "contribution_rps": 0.01126309898164557
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 13.906117724867727,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 14.0,
+          "contribution_rps": 3.413148815035275
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 12.333333015441895,
+          "contribution_rps": 0.0844037753527335
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 8.833333015441895,
+          "contribution_rps": 0.30589900793650776
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 3.0,
+          "contribution_rps": 0.7359537229938276
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 85.14864349365234,
+          "contribution_rps": 0.23403284005731978
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012750.7118173,
+    "issued_at_app_clock": 1797012750.7943156,
+    "issued_at_monotonic": 6199.101398437
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012791,
+    "target_timestamp": 1797012793,
+    "lstm": [
+      5.80379056930542,
+      4.757050514221191,
+      3.6690499782562256
+    ],
+    "random_forest": [
+      6.017261904761905,
+      5.105144841269842,
+      4.0256011904761895
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 5.80379056930542,
+      "additivity_error": 7.152557373046875e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 10.5,
+          "contribution_rps": -2.956864943106969
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 10.583333015441895,
+          "contribution_rps": -0.4515000035365423
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 66.61905670166016,
+          "contribution_rps": 0.01070432364940658
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 6.017261904761905,
+      "additivity_error": 8.881784197001252e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 7.0,
+          "contribution_rps": -2.4925899072570945
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 7.666666507720947,
+          "contribution_rps": -0.0558208100348722
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 10.5,
+          "contribution_rps": 0.05287422563932974
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -2.0,
+          "contribution_rps": -0.6353282705527493
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 57.20269775390625,
+          "contribution_rps": 0.015447103475229262
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012792.902954,
+    "issued_at_app_clock": 1797012792.994447,
+    "issued_at_monotonic": 6241.301530798
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012792,
+    "target_timestamp": 1797012794,
+    "lstm": [
+      5.846365928649902,
+      4.899301528930664,
+      3.88668155670166
+    ],
+    "random_forest": [
+      5.951954365079367,
+      5.250513888888891,
+      4.184595238095237
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 5.846365928649902,
+      "additivity_error": 0.0,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 9.916666984558105,
+          "contribution_rps": -2.837760678595967
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 9.916666984558105,
+          "contribution_rps": -0.5393558161126241
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 66.13056182861328,
+          "contribution_rps": 0.022031231058968682
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 5.951954365079367,
+      "additivity_error": 2.6645352591003757e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 7.0,
+          "contribution_rps": -2.697851288429932
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 7.333333492279053,
+          "contribution_rps": -0.12058254945286093
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 9.916666984558105,
+          "contribution_rps": 0.13784887290564418
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.5307502833393449
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 56.72892379760742,
+          "contribution_rps": 0.030610049903800743
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012793.704429,
+    "issued_at_app_clock": 1797012793.7959247,
+    "issued_at_monotonic": 6242.103005593
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012793,
+    "target_timestamp": 1797012795,
+    "lstm": [
+      3.952099561691284,
+      3.100403308868408,
+      2.197633743286133
+    ],
+    "random_forest": [
+      4.294424603174604,
+      3.1686646825396827,
+      2.3121755952380956
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 3.952099561691284,
+      "additivity_error": 2.3841857821338408e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 9.25,
+          "contribution_rps": -4.6997995277245845
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 9.25,
+          "contribution_rps": -0.5926595628261565
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 66.61766052246094,
+          "contribution_rps": 0.04310745994250024
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 4.294424603174604,
+      "additivity_error": 8.881784197001252e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 5.0,
+          "contribution_rps": -3.788292326789723
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 6.333333492279053,
+          "contribution_rps": -0.20587965593434396
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 9.25,
+          "contribution_rps": 0.1472826829805999
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.8758407788199443
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 39.60649108886719,
+          "contribution_rps": -0.11552488175404821
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012794.4189928,
+    "issued_at_app_clock": 1797012794.5104876,
+    "issued_at_monotonic": 6242.817569255
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012799,
+    "target_timestamp": 1797012801,
+    "lstm": [
+      1.5270181894302368,
+      1.0866949558258057,
+      0.8557268381118774
+    ],
+    "random_forest": [
+      1.6133730158730153,
+      1.5165357142857157,
+      1.2426964285714288
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 1.5270181894302368,
+      "additivity_error": 1.7881393432617188e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 5.333333492279053,
+          "contribution_rps": -6.764238407214481
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 5.333333492279053,
+          "contribution_rps": -0.910461942354838
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 48.29038619995117,
+          "contribution_rps": 0.0002673467000327002
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 1.6133730158730153,
+      "additivity_error": 1.1102230246251565e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 2.0,
+          "contribution_rps": -5.679889932058681
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 2.0,
+          "contribution_rps": -0.8920098201759659
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 5.333333492279053,
+          "contribution_rps": -0.22986606867283998
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -2.0,
+          "contribution_rps": -0.7879087186347604
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 33.25634765625,
+          "contribution_rps": 0.07036799192320033
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012800.7002413,
+    "issued_at_app_clock": 1797012800.8008263,
+    "issued_at_monotonic": 6249.107908155
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012800,
+    "target_timestamp": 1797012802,
+    "lstm": [
+      0.6451388597488403,
+      0.27786365151405334,
+      0.15075188875198364
+    ],
+    "random_forest": [
+      1.2259920634920634,
+      1.123980158730159,
+      0.7777718253968258
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 0.6451388597488403,
+      "additivity_error": 1.4901161193847656e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 4.666666507720947,
+          "contribution_rps": -7.6176693530546284
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 4.666666507720947,
+          "contribution_rps": -0.9416194376018311
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 48.1253547668457,
+          "contribution_rps": 0.0029764581057759587
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 1.2259920634920634,
+      "additivity_error": 1.5543122344752192e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 1.0,
+          "contribution_rps": -6.012765182830288
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.3333333730697632,
+          "contribution_rps": -0.946519371542809
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 4.666666507720947,
+          "contribution_rps": -0.15011061507936463
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -2.0,
+          "contribution_rps": -0.8491477535774408
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 32.6180534362793,
+          "contribution_rps": 0.05185542302990183
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012801.8961077,
+    "issued_at_app_clock": 1797012801.996693,
+    "issued_at_monotonic": 6250.30377433
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012801,
+    "target_timestamp": 1797012803,
+    "lstm": [
+      1.7288455963134766,
+      1.4862035512924194,
+      1.2753885984420776
+    ],
+    "random_forest": [
+      3.301527777777778,
+      3.626843253968254,
+      4.046455357142857
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 1.7288455963134766,
+      "additivity_error": 1.1920928866260283e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 4.166666507720947,
+          "contribution_rps": -6.535304475161764
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 4.166666507720947,
+          "contribution_rps": -0.9471362911992603
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 48.722476959228516,
+          "contribution_rps": 0.009835289584265865
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 3.301527777777778,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 2.0,
+          "contribution_rps": -5.359354557980598
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.6666666269302368,
+          "contribution_rps": -1.3531899305555555
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 4.166666507720947,
+          "contribution_rps": 0.08030116843033479
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 0.9867273837081131
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 35.674049377441406,
+          "contribution_rps": -0.18563584931657928
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012802.294419,
+    "issued_at_app_clock": 1797012802.3950045,
+    "issued_at_monotonic": 6250.702085641
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012802,
+    "target_timestamp": 1797012804,
+    "lstm": [
+      0.9477499723434448,
+      0.9405944347381592,
+      0.6739675402641296
+    ],
+    "random_forest": [
+      1.0405357142857143,
+      0.961075396825397,
+      0.5943333333333334
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 0.9477499723434448,
+      "additivity_error": 5.960464655174746e-08,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 3.5833332538604736,
+          "contribution_rps": -7.344718045658535
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 3.5833332538604736,
+          "contribution_rps": -0.8989362882243259
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 43.31108093261719,
+          "contribution_rps": -0.010046886073218242
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 1.0405357142857143,
+      "additivity_error": 1.5543122344752192e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 1.0,
+          "contribution_rps": -6.193416811467854
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.3333333730697632,
+          "contribution_rps": -1.0297113440957193
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 3.5833332538604736,
+          "contribution_rps": -0.14105787863756555
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.6507186530483409
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 34.723106384277344,
+          "contribution_rps": -0.07723916195686989
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012803.396723,
+    "issued_at_app_clock": 1797012803.4973087,
+    "issued_at_monotonic": 6251.804389578
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012803,
+    "target_timestamp": 1797012805,
+    "lstm": [
+      2.153181552886963,
+      2.500345468521118,
+      2.1422336101531982
+    ],
+    "random_forest": [
+      3.3065277777777786,
+      3.6752043650793658,
+      4.123635912698413
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 2.153181552886963,
+      "additivity_error": 8.881784197001252e-16,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 3.1666667461395264,
+          "contribution_rps": -6.19580071998967
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 3.0833332538604736,
+          "contribution_rps": -0.8400487734211811
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 42.63743209838867,
+          "contribution_rps": -0.01242014600170993
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 3.3065277777777786,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 2.0,
+          "contribution_rps": -5.346789867173721
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.6666666269302368,
+          "contribution_rps": -1.362374537037037
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 3.1666667461395264,
+          "contribution_rps": 0.09621396329365145
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 0.9645564732142857
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 35.2509880065918,
+          "contribution_rps": -0.17775781801146365
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012804.2145088,
+    "issued_at_app_clock": 1797012804.3150942,
+    "issued_at_monotonic": 6252.622175369
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012804,
+    "target_timestamp": 1797012806,
+    "lstm": [
+      1.5406488180160522,
+      2.291511297225952,
+      2.2443044185638428
+    ],
+    "random_forest": [
+      1.9590079365079365,
+      2.115587301587301,
+      2.092121031746032
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 1.5406488180160522,
+      "additivity_error": 2.3841857732520566e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 2.6666667461395264,
+          "contribution_rps": -6.935441735717985
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 2.75,
+          "contribution_rps": -0.7064204547140333
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 42.514225006103516,
+          "contribution_rps": -0.018940303060742975
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 1.9590079365079365,
+      "additivity_error": 1.3322676295501878e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 1.0,
+          "contribution_rps": -6.033479691758859
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.3333333730697632,
+          "contribution_rps": -1.0993662382756135
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 2.6666667461395264,
+          "contribution_rps": 0.28647472718253975
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.5626127998737376
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 31.8958797454834,
+          "contribution_rps": 0.235312375741543
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012805.4954145,
+    "issued_at_app_clock": 1797012805.5960002,
+    "issued_at_monotonic": 6253.90308116
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012805,
+    "target_timestamp": 1797012807,
+    "lstm": [
+      1.6532176733016968,
+      2.606175422668457,
+      2.654934883117676
+    ],
+    "random_forest": [
+      2.587539682539682,
+      2.6644206349206354,
+      2.58439880952381
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 1.6532176733016968,
+      "additivity_error": 8.881784197001252e-16,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 2.3333332538604736,
+          "contribution_rps": -6.857112889488537
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 2.3333332538604736,
+          "contribution_rps": -0.674023965994517
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 41.532161712646484,
+          "contribution_rps": -0.01709666351477246
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.587539682539682,
+      "additivity_error": 1.3322676295501878e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 1.0,
+          "contribution_rps": -6.122953706459436
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.3333333730697632,
+          "contribution_rps": -1.0093269841269843
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 2.3333332538604736,
+          "contribution_rps": 0.4074405423280425
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.16885963955026495
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 32.49081039428711,
+          "contribution_rps": 0.34855990685626137
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012806.495709,
+    "issued_at_app_clock": 1797012806.596289,
+    "issued_at_monotonic": 6254.90337567
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012806,
+    "target_timestamp": 1797012808,
+    "lstm": [
+      2.823172092437744,
+      3.9320785999298096,
+      4.178782939910889
+    ],
+    "random_forest": [
+      3.6745138888888893,
+      3.924376984126985,
+      4.089449404761907
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 2.823172092437744,
+      "additivity_error": 2.384185791015625e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 2.0833332538604736,
+          "contribution_rps": -5.761524041493734
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 2.0833332538604736,
+          "contribution_rps": -0.6124104609092076
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 41.92600631713867,
+          "contribution_rps": -0.0043445974588389715
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 3.6745138888888893,
+      "additivity_error": 1.3322676295501878e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 2.0,
+          "contribution_rps": -5.532817231591711
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.3333333730697632,
+          "contribution_rps": -1.0128084821428573
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 2.0833332538604736,
+          "contribution_rps": 0.6224568948412709
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.02630071097883612
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 33.1443977355957,
+          "contribution_rps": 0.4913038552689603
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012807.3107266,
+    "issued_at_app_clock": 1797012807.4113126,
+    "issued_at_monotonic": 6255.718393289
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012807,
+    "target_timestamp": 1797012809,
+    "lstm": [
+      0.8274285793304443,
+      2.0475013256073,
+      2.3149752616882324
+    ],
+    "random_forest": [
+      2.330396825396826,
+      2.3876507936507934,
+      2.309152777777777
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 0.8274285793304443,
+      "additivity_error": 4.768371590913034e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 1.6666666269302368,
+          "contribution_rps": -7.685426402423117
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 1.75,
+          "contribution_rps": -0.6643458613091041
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 36.958248138427734,
+          "contribution_rps": -0.02425034923685913
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.330396825396826,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.010524830647749
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.0,
+          "contribution_rps": -1.2905946608946604
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 1.6666666269302368,
+          "contribution_rps": 0.4571959573412707
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.5109260439213565
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 22.68414878845215,
+          "contribution_rps": 0.5525668400272566
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012808.6954508,
+    "issued_at_app_clock": 1797012808.7960365,
+    "issued_at_monotonic": 6257.103117432
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012808,
+    "target_timestamp": 1797012810,
+    "lstm": [
+      0.8291553258895874,
+      2.094236135482788,
+      2.3803231716156006
+    ],
+    "random_forest": [
+      2.330396825396826,
+      2.3876507936507934,
+      2.309152777777777
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 0.8291553258895874,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 1.3333333730697632,
+          "contribution_rps": -7.637123396827114
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 1.3333333730697632,
+          "contribution_rps": -0.6785859523548017
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 28.148941040039062,
+          "contribution_rps": -0.056586517228020175
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.330396825396826,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.010524830647749
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.6666666865348816,
+          "contribution_rps": -1.2905946608946604
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 1.3333333730697632,
+          "contribution_rps": 0.4571959573412707
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.5109260439213565
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 12.125500679016113,
+          "contribution_rps": 0.5525668400272566
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012809.4018095,
+    "issued_at_app_clock": 1797012809.502395,
+    "issued_at_monotonic": 6257.809476
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012809,
+    "target_timestamp": 1797012811,
+    "lstm": [
+      0.8217834234237671,
+      2.097909927368164,
+      2.3800816535949707
+    ],
+    "random_forest": [
+      2.2908134920634926,
+      2.357234126984127,
+      2.2944999999999998
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 0.8217834234237671,
+      "additivity_error": 8.881784197001252e-16,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 1.0833333730697632,
+          "contribution_rps": -7.614941483570469
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 1.0833333730697632,
+          "contribution_rps": -0.7028966405325465
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 25.253358840942383,
+          "contribution_rps": -0.06182964477274125
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.2908134920634926,
+      "additivity_error": 1.3322676295501878e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -5.908675640832933
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.0,
+          "contribution_rps": -1.2945021261724379
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 1.0833333730697632,
+          "contribution_rps": 0.4392732390873023
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -2.0,
+          "contribution_rps": -0.640076482082732
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 0.0,
+          "contribution_rps": 0.5621149385722299
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012810.2979646,
+    "issued_at_app_clock": 1797012810.3985465,
+    "issued_at_monotonic": 6258.705631374
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012810,
+    "target_timestamp": 1797012812,
+    "lstm": [
+      0.6690340042114258,
+      1.842398762702942,
+      1.9016317129135132
+    ],
+    "random_forest": [
+      2.679563492063492,
+      2.7814841269841266,
+      2.7164305555555552
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 0.6690340042114258,
+      "additivity_error": 2.384185791015625e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 1.0,
+          "contribution_rps": -7.671233652366531
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 1.0,
+          "contribution_rps": -0.7823729349507225
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 22.56351661682129,
+          "contribution_rps": -0.07881060077084426
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.679563492063492,
+      "additivity_error": 2.220446049250313e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.140382459766314
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.0,
+          "contribution_rps": -1.2452885582010578
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 1.0,
+          "contribution_rps": 0.5009040674603186
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.17032890211640245
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 0.0,
+          "contribution_rps": 0.6019797811948855
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012811.2988544,
+    "issued_at_app_clock": 1797012811.39944,
+    "issued_at_monotonic": 6259.706521139
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012811,
+    "target_timestamp": 1797012813,
+    "lstm": [
+      0.5869290828704834,
+      1.707588791847229,
+      1.646098017692566
+    ],
+    "random_forest": [
+      2.679563492063492,
+      2.7814841269841266,
+      2.7164305555555552
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 0.5869290828704834,
+      "additivity_error": 1.1920929043895967e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 0.8333333134651184,
+          "contribution_rps": -7.691959109571245
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 0.8333333134651184,
+          "contribution_rps": -0.8338663544919751
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 19.834856033325195,
+          "contribution_rps": -0.08869658576117612
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.679563492063492,
+      "additivity_error": 2.220446049250313e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.140382459766314
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.0,
+          "contribution_rps": -1.2452885582010578
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 0.8333333134651184,
+          "contribution_rps": 0.5009040674603186
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.17032890211640245
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 0.0,
+          "contribution_rps": 0.6019797811948855
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012812.7981756,
+    "issued_at_app_clock": 1797012812.898761,
+    "issued_at_monotonic": 6261.20584218
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012812,
+    "target_timestamp": 1797012814,
+    "lstm": [
+      0.4358327388763428,
+      1.445227026939392,
+      1.1694426536560059
+    ],
+    "random_forest": [
+      2.679563492063492,
+      2.7814841269841266,
+      2.7164305555555552
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 0.4358327388763428,
+      "additivity_error": 1.1920929043895967e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 0.75,
+          "contribution_rps": -7.755525450739595
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 0.75,
+          "contribution_rps": -0.9155385601851674
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 17.098844528198242,
+          "contribution_rps": -0.09455450210306351
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.679563492063492,
+      "additivity_error": 2.220446049250313e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.140382459766314
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.0,
+          "contribution_rps": -1.2452885582010578
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 0.75,
+          "contribution_rps": 0.5009040674603186
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.17032890211640245
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 0.0,
+          "contribution_rps": 0.6019797811948855
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012813.2993562,
+    "issued_at_app_clock": 1797012813.3999414,
+    "issued_at_monotonic": 6261.707022965
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1797012813,
+    "target_timestamp": 1797012815,
+    "lstm": [
+      0.3785816431045532,
+      1.3498305082321167,
+      0.9902092814445496
+    ],
+    "random_forest": [
+      2.679563492063492,
+      2.7814841269841266,
+      2.7164305555555552
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "lstm_shap": {
+      "model": "LSTM",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.201451192299524,
+      "prediction_rps": 0.3785816431045532,
+      "additivity_error": 1.7881393432617188e-07,
+      "features": [
+        {
+          "name": "Received traffic \u00b7 past 12 seconds",
+          "value": 0.5833333134651184,
+          "contribution_rps": -7.768739794691404
+        },
+        {
+          "name": "Successful requests \u00b7 past 12 seconds",
+          "value": 0.5833333134651184,
+          "contribution_rps": -0.9548282722632089
+        },
+        {
+          "name": "Failed requests \u00b7 past 12 seconds",
+          "value": 0.0,
+          "contribution_rps": 0.0
+        },
+        {
+          "name": "Response latency \u00b7 past 12 seconds",
+          "value": 13.645007133483887,
+          "contribution_rps": -0.09930148224035847
+        }
+      ],
+      "method": "Exact grouped interventional SHAP; each group is one complete 12-second channel; empirical training background"
+    },
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.679563492063492,
+      "additivity_error": 2.220446049250313e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.140382459766314
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.0,
+          "contribution_rps": -1.2452885582010578
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 0.5833333134651184,
+          "contribution_rps": 0.5009040674603186
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.17032890211640245
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 0.0,
+          "contribution_rps": 0.6019797811948855
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1797012814.7032592,
+    "issued_at_app_clock": 1797012814.8038383,
+    "issued_at_monotonic": 6263.110925839
+  }
+]

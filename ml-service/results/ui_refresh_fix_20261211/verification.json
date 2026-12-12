@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "ml_pause_seconds_at_least": 6.4,
+  "polls": 16,
+  "all_samples_available": true,
+  "distinct_telemetry_intervals": 7,
+  "models_resumed": true,
+  "live_requests_received": 2855,
+  "samples": [
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009802,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009802,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009803,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009803,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009804,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009804,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009805,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009805,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009805,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009806,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009806,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009807,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009807,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009808,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009808,
+      "primary": "none"
+    },
+    {
+      "connected": true,
+      "available": true,
+      "timestamp": 1797009808,
+      "primary": "none"
+    }
+  ]
+}

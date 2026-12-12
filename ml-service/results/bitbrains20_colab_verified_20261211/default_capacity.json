@@ -1,0 +1,12 @@
+{
+  "label": "Example capacity (training demand P90)",
+  "source": "assumed_training_quantile",
+  "capacity": {
+    "cpu_mhz": 392.4281726352942,
+    "memory_kb": 963865.6470588236,
+    "network_kb_s": 30.196078431372552
+  },
+  "usable_fraction": 0.85,
+  "expansion_host": null,
+  "disclosure": "Planning assumption, not measured physical hosts. Replace with your actual available capacity."
+}

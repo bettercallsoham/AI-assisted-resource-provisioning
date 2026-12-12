@@ -1,0 +1,17 @@
+**
+!application/
+!application/application_service/
+!application/application_service/**
+!backend/
+!backend/backend_service/
+!backend/backend_service/**
+!ml-service/
+!ml-service/ml_service/
+!ml-service/ml_service/**
+!workload-generator/
+!workload-generator/workload_generator/
+!workload-generator/workload_generator/**
+!docker/
+!docker/**
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,320 @@
+{
+  "cases": [
+    {
+      "name": "quiet-control",
+      "expected": "none",
+      "observed": {
+        "none": 23
+      },
+      "fraction": 1.0,
+      "clients_sent": 76,
+      "clients_failed": 0,
+      "p95_ms": 50.063346999991154,
+      "target": null,
+      "peak_memory_utilization": 0.1063232421875,
+      "peak_egress_utilization": 0.0,
+      "comparable_available_forecast_pairs": 14,
+      "forecast_metrics": {
+        "lstm": {
+          "n": 14,
+          "mae": 1.2665056160518102,
+          "mse": 1.6042217528091345,
+          "rmse": 1.2665787590233522,
+          "r2": null
+        },
+        "random_forest": {
+          "n": 14,
+          "mae": 0.4670686885865459,
+          "mse": 0.4220238248146853,
+          "rmse": 0.6496336081320649,
+          "r2": null
+        },
+        "last_value": {
+          "n": 14,
+          "mae": 0.0,
+          "mse": 0.0,
+          "rmse": 0.0,
+          "r2": null
+        },
+        "moving_average": {
+          "n": 14,
+          "mae": 0.18452380952380953,
+          "mse": 0.2405753968253969,
+          "rmse": 0.4904848589155397,
+          "r2": null
+        }
+      }
+    },
+    {
+      "name": "cpu-before",
+      "expected": "cpu",
+      "observed": {
+        "cpu": 21
+      },
+      "fraction": 1.0,
+      "clients_sent": 450,
+      "clients_failed": 15,
+      "p95_ms": 262.7851299999975,
+      "target": 1.5,
+      "peak_memory_utilization": 0.107635498046875,
+      "peak_egress_utilization": 0.0,
+      "comparable_available_forecast_pairs": 4,
+      "forecast_metrics": {
+        "lstm": {
+          "n": 4,
+          "mae": 0.8493599891662598,
+          "mse": 0.819228829524036,
+          "rmse": 0.9051126059911198,
+          "r2": -3.3692204241281916
+        },
+        "random_forest": {
+          "n": 4,
+          "mae": 1.6723611111111119,
+          "mse": 2.964428231095681,
+          "rmse": 1.721751500970939,
+          "r2": -14.810283899176966
+        },
+        "last_value": {
+          "n": 4,
+          "mae": 0.75,
+          "mse": 0.75,
+          "rmse": 0.8660254037844386,
+          "r2": -3.0
+        },
+        "moving_average": {
+          "n": 4,
+          "mae": 1.083333333333333,
+          "mse": 2.892361111111111,
+          "rmse": 1.7006943026632126,
+          "r2": -14.425925925925926
+        }
+      }
+    },
+    {
+      "name": "cpu-after",
+      "expected": "none",
+      "observed": {
+        "none": 22
+      },
+      "fraction": 1.0,
+      "clients_sent": 450,
+      "clients_failed": 0,
+      "p95_ms": 47.18996500002959,
+      "target": null,
+      "peak_memory_utilization": 0.0595550537109375,
+      "peak_egress_utilization": 0.0,
+      "comparable_available_forecast_pairs": 6,
+      "forecast_metrics": {
+        "lstm": {
+          "n": 6,
+          "mae": 0.6534287134806315,
+          "mse": 0.525811435668705,
+          "rmse": 0.7251285649239761,
+          "r2": null
+        },
+        "random_forest": {
+          "n": 6,
+          "mae": 1.8707175925925927,
+          "mse": 3.4996397472993834,
+          "rmse": 1.870732409325124,
+          "r2": null
+        },
+        "last_value": {
+          "n": 6,
+          "mae": 0.0,
+          "mse": 0.0,
+          "rmse": 0.0,
+          "r2": null
+        },
+        "moving_average": {
+          "n": 6,
+          "mae": 4.652777777777779,
+          "mse": 29.728009259259263,
+          "rmse": 5.452339796753249,
+          "r2": null
+        }
+      }
+    },
+    {
+      "name": "memory-before",
+      "expected": "memory",
+      "observed": {
+        "memory": 23
+      },
+      "fraction": 1.0,
+      "clients_sent": 50,
+      "clients_failed": 0,
+      "p95_ms": 326.69920300008926,
+      "target": 384,
+      "peak_memory_utilization": 0.8923492431640625,
+      "peak_egress_utilization": 0.0,
+      "comparable_available_forecast_pairs": 12,
+      "forecast_metrics": {
+        "lstm": {
+          "n": 12,
+          "mae": 1.1988201141357422,
+          "mse": 1.5121854243081903,
+          "rmse": 1.2297094877686316,
+          "r2": -18.79588191821631
+        },
+        "random_forest": {
+          "n": 12,
+          "mae": 3.1338194444444443,
+          "mse": 9.897213199266973,
+          "rmse": 3.1459836616338257,
+          "r2": -128.56351824494948
+        },
+        "last_value": {
+          "n": 12,
+          "mae": 0.08333333333333333,
+          "mse": 0.08333333333333333,
+          "rmse": 0.28867513459481287,
+          "r2": -0.09090909090909105
+        },
+        "moving_average": {
+          "n": 12,
+          "mae": 0.19444444444444442,
+          "mse": 0.1585648148148148,
+          "rmse": 0.3982019774119847,
+          "r2": -1.0757575757575757
+        }
+      }
+    },
+    {
+      "name": "memory-after",
+      "expected": "none",
+      "observed": {
+        "none": 23
+      },
+      "fraction": 1.0,
+      "clients_sent": 50,
+      "clients_failed": 0,
+      "p95_ms": 313.65261600001304,
+      "target": null,
+      "peak_memory_utilization": 0.56988525390625,
+      "peak_egress_utilization": 0.0,
+      "comparable_available_forecast_pairs": 13,
+      "forecast_metrics": {
+        "lstm": {
+          "n": 13,
+          "mae": 1.3093772484705999,
+          "mse": 1.9847234712244917,
+          "rmse": 1.408802140552211,
+          "r2": -5.987880554936231
+        },
+        "random_forest": {
+          "n": 13,
+          "mae": 3.204332264957265,
+          "mse": 10.551768932885208,
+          "rmse": 3.248348647064414,
+          "r2": -36.15101978453333
+        },
+        "last_value": {
+          "n": 13,
+          "mae": 0.15384615384615385,
+          "mse": 0.3076923076923077,
+          "rmse": 0.5547001962252291,
+          "r2": -0.08333333333333326
+        },
+        "moving_average": {
+          "n": 13,
+          "mae": 0.3525641025641026,
+          "mse": 0.42574786324786323,
+          "rmse": 0.6524935733383611,
+          "r2": -0.4989872685185184
+        }
+      }
+    },
+    {
+      "name": "network-before",
+      "expected": "network",
+      "observed": {
+        "network": 25
+      },
+      "fraction": 1.0,
+      "clients_sent": 75,
+      "clients_failed": 49,
+      "p95_ms": 4067.2048479999603,
+      "target": 9,
+      "peak_memory_utilization": 0.0696868896484375,
+      "peak_egress_utilization": 1.0048853333333334,
+      "comparable_available_forecast_pairs": 11,
+      "forecast_metrics": {
+        "lstm": {
+          "n": 11,
+          "mae": 0.8858688744631681,
+          "mse": 0.9261201266039827,
+          "rmse": 0.9623513529911946,
+          "r2": -10.206053531908191
+        },
+        "random_forest": {
+          "n": 11,
+          "mae": 0.6145382395382395,
+          "mse": 0.4094096406418208,
+          "rmse": 0.6398512644684081,
+          "r2": -3.9538566517660314
+        },
+        "last_value": {
+          "n": 11,
+          "mae": 0.18181818181818182,
+          "mse": 0.18181818181818182,
+          "rmse": 0.4264014327112209,
+          "r2": -1.2000000000000002
+        },
+        "moving_average": {
+          "n": 11,
+          "mae": 0.13636363636363635,
+          "mse": 0.05303030303030303,
+          "rmse": 0.23028309323591914,
+          "r2": 0.3583333333333333
+        }
+      }
+    },
+    {
+      "name": "network-after",
+      "expected": "none",
+      "observed": {
+        "none": 20
+      },
+      "fraction": 1.0,
+      "clients_sent": 76,
+      "clients_failed": 0,
+      "p95_ms": 227.79087300000356,
+      "target": null,
+      "peak_memory_utilization": 0.100250244140625,
+      "peak_egress_utilization": 0.7039051851851852,
+      "comparable_available_forecast_pairs": 6,
+      "forecast_metrics": {
+        "lstm": {
+          "n": 6,
+          "mae": 1.3631412188212078,
+          "mse": 1.8581642913269814,
+          "rmse": 1.3631450001107663,
+          "r2": null
+        },
+        "random_forest": {
+          "n": 6,
+          "mae": 0.6913095238095237,
+          "mse": 0.4779088577097504,
+          "rmse": 0.6913095238095237,
+          "r2": null
+        },
+        "last_value": {
+          "n": 6,
+          "mae": 0.0,
+          "mse": 0.0,
+          "rmse": 0.0,
+          "r2": null
+        },
+        "moving_average": {
+          "n": 6,
+          "mae": 0.0,
+          "mse": 0.0,
+          "rmse": 0.0,
+          "r2": null
+        }
+      }
+    }
+  ],
+  "scope": "Only captured on-time available forecasts; short controlled workloads, not all-time accuracy or production recommendation accuracy"
+}

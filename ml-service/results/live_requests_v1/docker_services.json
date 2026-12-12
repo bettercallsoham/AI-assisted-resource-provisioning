@@ -1,0 +1,37 @@
+﻿[
+    {
+        "Service":  "application",
+        "State":  "running",
+        "Health":  "healthy",
+        "Ports":  "127.0.0.1:9000-\u003e9000/tcp",
+        "Image":  "capacity-planner-runtime:local"
+    },
+    {
+        "Service":  "backend",
+        "State":  "running",
+        "Health":  "healthy",
+        "Ports":  "127.0.0.1:3000-\u003e3000/tcp",
+        "Image":  "capacity-planner-runtime:local"
+    },
+    {
+        "Service":  "dashboard",
+        "State":  "running",
+        "Health":  "healthy",
+        "Ports":  "127.0.0.1:5180-\u003e80/tcp",
+        "Image":  "capacity-planner-dashboard"
+    },
+    {
+        "Service":  "ml-service",
+        "State":  "running",
+        "Health":  "healthy",
+        "Ports":  "127.0.0.1:8001-\u003e8001/tcp",
+        "Image":  "capacity-planner-inference:local"
+    },
+    {
+        "Service":  "prometheus",
+        "State":  "running",
+        "Health":  "healthy",
+        "Ports":  "127.0.0.1:9090-\u003e9090/tcp",
+        "Image":  "prom/prometheus:v3.1.0"
+    }
+]

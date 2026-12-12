@@ -1,0 +1,26 @@
+{
+  "excluded_run": {
+    "name": "test",
+    "split": "test",
+    "file": "test.csv",
+    "observations": 152,
+    "actual_start": 1796829673,
+    "actual_end": 1796829824,
+    "client": {
+      "profile": "surprise",
+      "started_at_unix": 1796829671.3861952,
+      "load_stopped_at_unix": 1796829825.659977,
+      "elapsed_seconds": 90.28307451899991,
+      "offered_requests": 704,
+      "sent_requests": 704,
+      "successful": 703,
+      "failed": 1,
+      "dropped_before_send": 0,
+      "measured_client_p95_ms": 134.1637109999283,
+      "source": "Real HTTP responses; target rate is generator control, not a model input"
+    },
+    "control_profile_not_a_feature": "surprise"
+  },
+  "wall_minus_elapsed_seconds": 63.99070725742831,
+  "reason": "Clock discontinuity; excluded before model fitting. Original capture preserved."
+}

@@ -1,0 +1,7 @@
+{
+  "bitbrains_reloaded_prediction_values_checked": 72,
+  "live_api_reference_outputs_checked": 6,
+  "both_live_shap_sums_verified": true,
+  "colab_bundle_sha256_unchanged": "495982e430827df51dbd16924aa95ddf6b2163a78f2de54f26e070669a7db7a3",
+  "data_models_not_retrained": true
+}

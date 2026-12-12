@@ -1,0 +1,142 @@
+{
+  "source": "Real HTTP traffic to the local Docker CPU-working application",
+  "future_schedule_input": false,
+  "app_boot_id": "032a591ef8fc4c87aaae29a98b0b9e93",
+  "note": "Generated load controls are separate from measured targets and are never supplied to inference",
+  "runs": [
+    {
+      "name": "train-1",
+      "split": "train",
+      "file": "train-1.csv",
+      "observations": 88,
+      "actual_start": 1796829206,
+      "actual_end": 1796829293,
+      "client": {
+        "profile": "demo",
+        "started_at_unix": 1796829204.6143146,
+        "load_stopped_at_unix": 1796829294.6110008,
+        "elapsed_seconds": 90.00402166000003,
+        "offered_requests": 556,
+        "sent_requests": 556,
+        "successful": 556,
+        "failed": 0,
+        "dropped_before_send": 0,
+        "measured_client_p95_ms": 82.64419399984035,
+        "source": "Real HTTP responses; target rate is generator control, not a model input"
+      },
+      "control_profile_not_a_feature": "demo"
+    },
+    {
+      "name": "train-2",
+      "split": "train",
+      "file": "train-2.csv",
+      "observations": 88,
+      "actual_start": 1796829300,
+      "actual_end": 1796829387,
+      "client": {
+        "profile": "demo",
+        "started_at_unix": 1796829298.1202507,
+        "load_stopped_at_unix": 1796829388.114077,
+        "elapsed_seconds": 90.00125312499995,
+        "offered_requests": 676,
+        "sent_requests": 676,
+        "successful": 676,
+        "failed": 0,
+        "dropped_before_send": 0,
+        "measured_client_p95_ms": 103.81446000019423,
+        "source": "Real HTTP responses; target rate is generator control, not a model input"
+      },
+      "control_profile_not_a_feature": "demo"
+    },
+    {
+      "name": "train-3",
+      "split": "train",
+      "file": "train-3.csv",
+      "observations": 88,
+      "actual_start": 1796829393,
+      "actual_end": 1796829480,
+      "client": {
+        "profile": "surprise",
+        "started_at_unix": 1796829391.4237697,
+        "load_stopped_at_unix": 1796829481.4244876,
+        "elapsed_seconds": 90.00920353300035,
+        "offered_requests": 620,
+        "sent_requests": 620,
+        "successful": 620,
+        "failed": 0,
+        "dropped_before_send": 0,
+        "measured_client_p95_ms": 104.09130500011088,
+        "source": "Real HTTP responses; target rate is generator control, not a model input"
+      },
+      "control_profile_not_a_feature": "surprise"
+    },
+    {
+      "name": "train-4",
+      "split": "train",
+      "file": "train-4.csv",
+      "observations": 88,
+      "actual_start": 1796829486,
+      "actual_end": 1796829573,
+      "client": {
+        "profile": "demo",
+        "started_at_unix": 1796829484.9052122,
+        "load_stopped_at_unix": 1796829574.9009802,
+        "elapsed_seconds": 90.00283311200019,
+        "offered_requests": 777,
+        "sent_requests": 777,
+        "successful": 777,
+        "failed": 0,
+        "dropped_before_send": 0,
+        "measured_client_p95_ms": 133.3877140000368,
+        "source": "Real HTTP responses; target rate is generator control, not a model input"
+      },
+      "control_profile_not_a_feature": "demo"
+    },
+    {
+      "name": "validation",
+      "split": "validation",
+      "file": "validation.csv",
+      "observations": 88,
+      "actual_start": 1796829580,
+      "actual_end": 1796829667,
+      "client": {
+        "profile": "demo",
+        "started_at_unix": 1796829578.1019602,
+        "load_stopped_at_unix": 1796829668.1049,
+        "elapsed_seconds": 90.01046731999986,
+        "offered_requests": 701,
+        "sent_requests": 701,
+        "successful": 701,
+        "failed": 0,
+        "dropped_before_send": 0,
+        "measured_client_p95_ms": 103.18476299971735,
+        "source": "Real HTTP responses; target rate is generator control, not a model input"
+      },
+      "control_profile_not_a_feature": "demo"
+    },
+    {
+      "name": "test-clean",
+      "split": "test",
+      "file": "test-clean.csv",
+      "observations": 88,
+      "actual_start": 1796830113,
+      "actual_end": 1796830200,
+      "client": {
+        "profile": "surprise",
+        "started_at_unix": 1796830111.9499977,
+        "load_stopped_at_unix": 1796830201.9523962,
+        "elapsed_seconds": 90.00429015400005,
+        "offered_requests": 704,
+        "sent_requests": 704,
+        "measurement_clock": "application monotonic-anchored clock",
+        "successful": 703,
+        "failed": 1,
+        "dropped_before_send": 0,
+        "measured_client_p95_ms": 168.7556729998505,
+        "source": "Real HTTP responses; target rate is generator control, not a model input"
+      },
+      "control_profile_not_a_feature": "surprise"
+    }
+  ],
+  "excluded_clock_anomalous_capture": "test.csv (preserved, not used for model fitting/evaluation)"
+}

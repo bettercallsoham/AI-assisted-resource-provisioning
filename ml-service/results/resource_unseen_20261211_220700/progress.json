@@ -1,0 +1,359 @@
+[
+  {
+    "name": "quiet-control",
+    "workload_kind": "cpu",
+    "new_seed_not_used_for_training": 587354,
+    "expected_bottleneck_by_controlled_intervention": "none",
+    "recommendation_sample_counts": {
+      "none": 23
+    },
+    "steady_samples": 23,
+    "expected_observed": true,
+    "expected_fraction": 1.0,
+    "selected_upgrade_target": null,
+    "client": {
+      "profile": "constant",
+      "started_at_unix": 1797007025.8124688,
+      "load_stopped_at_unix": 1797007050.8154795,
+      "elapsed_seconds": 25.030799089000027,
+      "offered_requests": 76,
+      "sent_requests": 76,
+      "measurement_clock": "application monotonic-anchored clock",
+      "successful": 76,
+      "failed": 0,
+      "dropped_before_send": 0,
+      "measured_client_p95_ms": 50.063346999991154,
+      "source": "Real HTTP responses; target rate is generator control, not a model input",
+      "workload_kind": "cpu",
+      "memory_mib": null,
+      "payload_kib": null
+    },
+    "forecast_metrics_on_available_on_time_pairs": {
+      "lstm": {
+        "n": 14,
+        "mae": 1.2665056160518102,
+        "mse": 1.6042217528091345,
+        "rmse": 1.2665787590233522,
+        "r2": null
+      },
+      "random_forest": {
+        "n": 14,
+        "mae": 0.4670686885865459,
+        "mse": 0.4220238248146853,
+        "rmse": 0.6496336081320649,
+        "r2": null
+      }
+    },
+    "on_time_pairs": 14,
+    "late_forecasts_during_case": 4,
+    "peak_memory_utilization": 0.1063232421875,
+    "peak_cpu_utilization": 0.2784307771019347,
+    "peak_egress_utilization": 0.0
+  },
+  {
+    "name": "cpu-before",
+    "workload_kind": "cpu",
+    "new_seed_not_used_for_training": 513652,
+    "expected_bottleneck_by_controlled_intervention": "cpu",
+    "recommendation_sample_counts": {
+      "cpu": 21
+    },
+    "steady_samples": 21,
+    "expected_observed": true,
+    "expected_fraction": 1.0,
+    "selected_upgrade_target": 1.5,
+    "client": {
+      "profile": "constant",
+      "started_at_unix": 1797007055.1861184,
+      "load_stopped_at_unix": 1797007080.188252,
+      "elapsed_seconds": 25.111505122999972,
+      "offered_requests": 450,
+      "sent_requests": 450,
+      "measurement_clock": "application monotonic-anchored clock",
+      "successful": 435,
+      "failed": 15,
+      "dropped_before_send": 0,
+      "measured_client_p95_ms": 262.7851299999975,
+      "source": "Real HTTP responses; target rate is generator control, not a model input",
+      "workload_kind": "cpu",
+      "memory_mib": null,
+      "payload_kib": null
+    },
+    "forecast_metrics_on_available_on_time_pairs": {
+      "lstm": {
+        "n": 4,
+        "mae": 0.8493599891662598,
+        "mse": 0.819228829524036,
+        "rmse": 0.9051126059911198,
+        "r2": -3.3692204241281916
+      },
+      "random_forest": {
+        "n": 4,
+        "mae": 1.6723611111111119,
+        "mse": 2.964428231095681,
+        "rmse": 1.721751500970939,
+        "r2": -14.810283899176966
+      }
+    },
+    "on_time_pairs": 4,
+    "late_forecasts_during_case": 13,
+    "peak_memory_utilization": 0.107635498046875,
+    "peak_cpu_utilization": 0.9463561566038982,
+    "peak_egress_utilization": 0.0
+  },
+  {
+    "name": "cpu-after",
+    "workload_kind": "cpu",
+    "new_seed_not_used_for_training": 333234,
+    "expected_bottleneck_by_controlled_intervention": "none",
+    "recommendation_sample_counts": {
+      "none": 22
+    },
+    "steady_samples": 22,
+    "expected_observed": true,
+    "expected_fraction": 1.0,
+    "selected_upgrade_target": null,
+    "client": {
+      "profile": "constant",
+      "started_at_unix": 1797007094.7527704,
+      "load_stopped_at_unix": 1797007119.7532208,
+      "elapsed_seconds": 25.000858110999957,
+      "offered_requests": 450,
+      "sent_requests": 450,
+      "measurement_clock": "application monotonic-anchored clock",
+      "successful": 450,
+      "failed": 0,
+      "dropped_before_send": 0,
+      "measured_client_p95_ms": 47.18996500002959,
+      "source": "Real HTTP responses; target rate is generator control, not a model input",
+      "workload_kind": "cpu",
+      "memory_mib": null,
+      "payload_kib": null
+    },
+    "forecast_metrics_on_available_on_time_pairs": {
+      "lstm": {
+        "n": 6,
+        "mae": 0.6534287134806315,
+        "mse": 0.525811435668705,
+        "rmse": 0.7251285649239761,
+        "r2": null
+      },
+      "random_forest": {
+        "n": 6,
+        "mae": 1.8707175925925927,
+        "mse": 3.4996397472993834,
+        "rmse": 1.870732409325124,
+        "r2": null
+      }
+    },
+    "on_time_pairs": 6,
+    "late_forecasts_during_case": 11,
+    "peak_memory_utilization": 0.0595550537109375,
+    "peak_cpu_utilization": 0.485466260396139,
+    "peak_egress_utilization": 0.0
+  },
+  {
+    "name": "memory-before",
+    "workload_kind": "memory",
+    "new_seed_not_used_for_training": 716566,
+    "expected_bottleneck_by_controlled_intervention": "memory",
+    "recommendation_sample_counts": {
+      "memory": 23
+    },
+    "steady_samples": 23,
+    "expected_observed": true,
+    "expected_fraction": 1.0,
+    "selected_upgrade_target": 384,
+    "client": {
+      "profile": "constant",
+      "started_at_unix": 1797007131.6458683,
+      "load_stopped_at_unix": 1797007156.647249,
+      "elapsed_seconds": 25.006013553000003,
+      "offered_requests": 50,
+      "sent_requests": 50,
+      "measurement_clock": "application monotonic-anchored clock",
+      "successful": 50,
+      "failed": 0,
+      "dropped_before_send": 0,
+      "measured_client_p95_ms": 326.69920300008926,
+      "source": "Real HTTP responses; target rate is generator control, not a model input",
+      "workload_kind": "memory",
+      "memory_mib": 200,
+      "payload_kib": null
+    },
+    "forecast_metrics_on_available_on_time_pairs": {
+      "lstm": {
+        "n": 12,
+        "mae": 1.1988201141357422,
+        "mse": 1.5121854243081903,
+        "rmse": 1.2297094877686316,
+        "r2": -18.79588191821631
+      },
+      "random_forest": {
+        "n": 12,
+        "mae": 3.1338194444444443,
+        "mse": 9.897213199266973,
+        "rmse": 3.1459836616338257,
+        "r2": -128.56351824494948
+      }
+    },
+    "on_time_pairs": 12,
+    "late_forecasts_during_case": 4,
+    "peak_memory_utilization": 0.8923492431640625,
+    "peak_cpu_utilization": 0.15600545572255445,
+    "peak_egress_utilization": 0.0
+  },
+  {
+    "name": "memory-after",
+    "workload_kind": "memory",
+    "new_seed_not_used_for_training": 162897,
+    "expected_bottleneck_by_controlled_intervention": "none",
+    "recommendation_sample_counts": {
+      "none": 23
+    },
+    "steady_samples": 23,
+    "expected_observed": true,
+    "expected_fraction": 1.0,
+    "selected_upgrade_target": null,
+    "client": {
+      "profile": "constant",
+      "started_at_unix": 1797007169.1372283,
+      "load_stopped_at_unix": 1797007194.1388557,
+      "elapsed_seconds": 25.003368499999965,
+      "offered_requests": 50,
+      "sent_requests": 50,
+      "measurement_clock": "application monotonic-anchored clock",
+      "successful": 50,
+      "failed": 0,
+      "dropped_before_send": 0,
+      "measured_client_p95_ms": 313.65261600001304,
+      "source": "Real HTTP responses; target rate is generator control, not a model input",
+      "workload_kind": "memory",
+      "memory_mib": 200,
+      "payload_kib": null
+    },
+    "forecast_metrics_on_available_on_time_pairs": {
+      "lstm": {
+        "n": 13,
+        "mae": 1.3093772484705999,
+        "mse": 1.9847234712244917,
+        "rmse": 1.408802140552211,
+        "r2": -5.987880554936231
+      },
+      "random_forest": {
+        "n": 13,
+        "mae": 3.204332264957265,
+        "mse": 10.551768932885208,
+        "rmse": 3.248348647064414,
+        "r2": -36.15101978453333
+      }
+    },
+    "on_time_pairs": 13,
+    "late_forecasts_during_case": 3,
+    "peak_memory_utilization": 0.56988525390625,
+    "peak_cpu_utilization": 0.18142240156361536,
+    "peak_egress_utilization": 0.0
+  },
+  {
+    "name": "network-before",
+    "workload_kind": "network",
+    "new_seed_not_used_for_training": 351641,
+    "expected_bottleneck_by_controlled_intervention": "network",
+    "recommendation_sample_counts": {
+      "network": 25
+    },
+    "steady_samples": 25,
+    "expected_observed": true,
+    "expected_fraction": 1.0,
+    "selected_upgrade_target": 9,
+    "client": {
+      "profile": "constant",
+      "started_at_unix": 1797007206.666479,
+      "load_stopped_at_unix": 1797007231.669101,
+      "elapsed_seconds": 27.20861167800001,
+      "offered_requests": 75,
+      "sent_requests": 75,
+      "measurement_clock": "application monotonic-anchored clock",
+      "successful": 26,
+      "failed": 49,
+      "dropped_before_send": 0,
+      "measured_client_p95_ms": 4067.2048479999603,
+      "source": "Real HTTP responses; target rate is generator control, not a model input",
+      "workload_kind": "network",
+      "memory_mib": null,
+      "payload_kib": 256
+    },
+    "forecast_metrics_on_available_on_time_pairs": {
+      "lstm": {
+        "n": 11,
+        "mae": 0.8858688744631681,
+        "mse": 0.9261201266039827,
+        "rmse": 0.9623513529911946,
+        "r2": -10.206053531908191
+      },
+      "random_forest": {
+        "n": 11,
+        "mae": 0.6145382395382395,
+        "mse": 0.4094096406418208,
+        "rmse": 0.6398512644684081,
+        "r2": -3.9538566517660314
+      }
+    },
+    "on_time_pairs": 11,
+    "late_forecasts_during_case": 6,
+    "peak_memory_utilization": 0.0696868896484375,
+    "peak_cpu_utilization": 0.17783146472536546,
+    "peak_egress_utilization": 1.0048853333333334
+  },
+  {
+    "name": "network-after",
+    "workload_kind": "network",
+    "new_seed_not_used_for_training": 568378,
+    "expected_bottleneck_by_controlled_intervention": "none",
+    "recommendation_sample_counts": {
+      "none": 20
+    },
+    "steady_samples": 20,
+    "expected_observed": true,
+    "expected_fraction": 1.0,
+    "selected_upgrade_target": null,
+    "client": {
+      "profile": "constant",
+      "started_at_unix": 1797007245.5340095,
+      "load_stopped_at_unix": 1797007270.5386975,
+      "elapsed_seconds": 25.222591816999966,
+      "offered_requests": 76,
+      "sent_requests": 76,
+      "measurement_clock": "application monotonic-anchored clock",
+      "successful": 76,
+      "failed": 0,
+      "dropped_before_send": 0,
+      "measured_client_p95_ms": 227.79087300000356,
+      "source": "Real HTTP responses; target rate is generator control, not a model input",
+      "workload_kind": "network",
+      "memory_mib": null,
+      "payload_kib": 256
+    },
+    "forecast_metrics_on_available_on_time_pairs": {
+      "lstm": {
+        "n": 6,
+        "mae": 1.3631412188212078,
+        "mse": 1.8581642913269814,
+        "rmse": 1.3631450001107663,
+        "r2": null
+      },
+      "random_forest": {
+        "n": 6,
+        "mae": 0.6913095238095237,
+        "mse": 0.4779088577097504,
+        "rmse": 0.6913095238095237,
+        "r2": null
+      }
+    },
+    "on_time_pairs": 6,
+    "late_forecasts_during_case": 9,
+    "peak_memory_utilization": 0.100250244140625,
+    "peak_cpu_utilization": 0.18988749103647637,
+    "peak_egress_utilization": 0.7039051851851852
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "dashboard": "http://localhost:5180/",
+  "live_api_connected": true,
+  "model_ready": true,
+  "restored_cpu": 0.75,
+  "restored_memory_mib": 256,
+  "restored_application_egress_mbps": 2,
+  "prometheus_targets_up": 3,
+  "cases_passed": 7,
+  "measured_requests_sent": 1227,
+  "checked_available_forecast_pairs": 66,
+  "frontend_bundle": "/assets/index-ES79EAWT.js",
+  "frontend_scope_labels_verified": true,
+  "models_retrained": false
+}

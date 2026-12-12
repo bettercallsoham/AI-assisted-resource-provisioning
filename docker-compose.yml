@@ -1,40 +1,83 @@
+name: capacity-planner
+x-runtime: &runtime
+  image: capacity-planner-runtime:local
+  build: {context: ., dockerfile: docker/Dockerfile, target: runtime}
+  init: true
+  restart: unless-stopped
 services:
-  workload:
-    build: ./workload-generator
-    ports: ["8000:8000"]
+  application:
+    <<: *runtime
+    command: [python, -m, application_service.app, --port, '9000']
+    ports: ['127.0.0.1:9000:9000']
+    cpus: '${APPLICATION_CPUS:-0.75}'
+    mem_limit: '${APPLICATION_MEMORY:-256m}'
+    environment: {WORK_ITERATIONS: '150000', EGRESS_LIMIT_MBPS: '${APPLICATION_EGRESS_MBPS:-2}'}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
   ml-service:
-    build: ./ml-service
-    ports: ["8001:8001"]
-  decision-engine:
-    build: ./decision-engine
-    ports: ["8002:8002"]
-    environment:
-      PROMETHEUS_URL: http://prometheus:9090
-      ML_SERVICE_URL: http://ml-service:8001
-    depends_on: [prometheus, ml-service]
+    image: capacity-planner-inference:local
+    build: {context: ., dockerfile: docker/Dockerfile, target: '${RESOURCE_ML_TARGET:-inference}'}
+    command: [python, -m, ml_service.inference, --port, '8001']
+    ports: ['127.0.0.1:8001:8001']
+    volumes: ['./ml-service/models/live_requests_v1:/app/ml-service/models/live_requests_v1:ro']
+    cpus: 1
+    mem_limit: 1536m
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 60s
   backend:
-    build: ./backend
-    ports: ["3000:3000"]
-    environment:
-      PROMETHEUS_URL: http://prometheus:9090
-      DECISION_ENGINE_URL: http://decision-engine:8002
-    depends_on: [prometheus, ml-service, decision-engine]
+    <<: *runtime
+    command: [python, -m, backend_service.api, --port, '3000']
+    ports: ['127.0.0.1:3000:3000']
+    environment: {APPLICATION_URL: 'http://application:9000', ML_SERVICE_URL: 'http://ml-service:8001'}
+    volumes: ['./ml-service/results/live_requests_v1:/app/ml-service/results/live_requests_v1:ro']
+    mem_limit: 192m
+    depends_on:
+      application: {condition: service_healthy}
+      ml-service: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
   dashboard:
     build: ./dashboard
-    ports: ["5173:80"]
-    depends_on: [backend]
+    ports: ['127.0.0.1:5180:80']
+    mem_limit: 128m
+    restart: unless-stopped
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://127.0.0.1/]
+      interval: 5s
+      timeout: 3s
+      retries: 12
   prometheus:
     image: prom/prometheus:v3.1.0
-    ports: ["9090:9090"]
-    volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-    depends_on: [workload]
-  cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.49.1
-    privileged: true
-    ports: ["8080:8080"]
-    volumes:
-      - /:/rootfs:ro
-      - /var/run:/var/run:rocls
-      - /sys:/sys:ro
-      - /var/lib/docker:/var/lib/docker:ro
+    ports: ['127.0.0.1:9090:9090']
+    volumes: ['./monitoring/live-prometheus.yml:/etc/prometheus/prometheus.yml:ro']
+    command: ['--config.file=/etc/prometheus/prometheus.yml','--storage.tsdb.retention.time=2h']
+    mem_limit: 256m
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, wget, -q, --spider, 'http://127.0.0.1:9090/-/healthy']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  loadgen:
+    <<: *runtime
+    restart: 'no'
+    profiles: [tools]
+    entrypoint: [python, -m, workload_generator.load]
+    command: [--rps, '5', --duration, '30']
+    mem_limit: 256m
+    cpus: 0.5
+    depends_on:
+      application: {condition: service_healthy}

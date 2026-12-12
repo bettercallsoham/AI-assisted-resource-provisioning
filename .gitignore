@@ -1,56 +1,47 @@
-node_modules/
+# Dependencies, caches and build outputs
 .venv/
+node_modules/
 dist/
 __pycache__/
-.pytest_cache/
 *.pyc
-ml-service/models/*
-!ml-service/models/.gitkeep
-.env
 *.tsbuildinfo
-copilot-instructions.md
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+coverage/
+htmlcov/
+.coverage*
 
-# Local datasets and generated preprocessing/augmentation output
-/fastStorage/
-/data/processed/
-/data/synthetic/
-
-# Locally trained model binaries and temporary artifacts
-/models/
-/tmp/
-/output/
-*.log
+# Local settings and credentials
+.env
 .env.*
 !.env.example
-
-# Generated dashboard data (rebuild with src/dashboard/export_data.py)
-/dashboard/public/pipeline/
-
-# Internal development notes and reference material
-/projectDescription.md
-/PROJECT_DESCRIPTION.md
-/PHASE_OUTPUT.md
-/documentation.md
-/Survey_paper.pdf
-/ui_redesign_backend_aswell.md
-/PRESENTATION_GUIDE.md
-
-# Local editor, agent and credential configuration
 .vscode/
 .idea/
 .agents/
 .codex/
 .aws/
 
-# Local analysis caches and test coverage
-.mypy_cache/
-.ruff_cache/
-.ipynb_checkpoints/
-.coverage
-.coverage.*
-htmlcov/
-coverage/
+# Large local datasets and binary models (keep their folder READMEs)
+/ml-service/data/*
+!/ml-service/data/README.md
+/ml-service/models/*
+!/ml-service/models/README.md
+/ml-service/research_archive/
+/ml-service/results/**/verification_inputs.npz
+/dashboard/public/pipeline/
 
-# Operating-system metadata
+# Archived evidence, local temporary artifacts and private reference material
+/archive/
+/tmp/
+/ml-service/tmp/
+/docs/Survey_paper.pdf
+/docs/research/
+/PHASE_OUTPUT.md
+/projectDescription.md
+*.log
+
+# OS metadata
 .DS_Store
 Thumbs.db

@@ -1,0 +1,22 @@
+{
+  "method": "Exact grouped empirical interventional SHAP",
+  "groups": [
+    "Received traffic \u00b7 past 12 seconds",
+    "Successful requests \u00b7 past 12 seconds",
+    "Failed requests \u00b7 past 12 seconds",
+    "Response latency \u00b7 past 12 seconds"
+  ],
+  "background_source": "12 evenly selected training windows only",
+  "background_shape": [
+    12,
+    12,
+    4
+  ],
+  "independent_library": "shap.ExactExplainer on four channel-presence players",
+  "test_windows_verified": 8,
+  "max_library_difference": 3.552713678800501e-15,
+  "max_additivity_error_rps": 8.881784197001252e-16,
+  "median_runtime_ms": 1.995699999952194,
+  "max_runtime_ms": 92.71239999998215,
+  "note": "Explains all three clipped/scaled model outputs; groups are full temporal channels, not per-timestep attributions. Not causal."
+}

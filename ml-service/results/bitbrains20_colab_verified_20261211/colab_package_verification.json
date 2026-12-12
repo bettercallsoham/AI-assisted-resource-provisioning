@@ -1,0 +1,14 @@
+{
+  "bundle": "E:\\AIProvisioning\\ai-resource-provisioning\\output\\colab\\Bitbrains20_Colab.zip",
+  "bytes": 1181094,
+  "sha256": "495982e430827df51dbd16924aa95ddf6b2163a78f2de54f26e070669a7db7a3",
+  "raw_files": 20,
+  "payload_hashes_verified": 28,
+  "examples": {
+    "train": 2400,
+    "validation": 800,
+    "test": 1200
+  },
+  "raw_rows": 262746,
+  "processed_rows": 172688
+}

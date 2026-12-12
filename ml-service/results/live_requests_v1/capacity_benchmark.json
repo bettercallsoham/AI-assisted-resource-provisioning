@@ -1,0 +1,96 @@
+{
+  "validated_rps": 12,
+  "status": "measured",
+  "slo": {
+    "p95_ms": 500,
+    "max_error_fraction": 0.01,
+    "min_delivery_fraction": 0.9
+  },
+  "tested_levels": [
+    {
+      "offered_rps": 4,
+      "received_rps": 4.0,
+      "error_fraction": 0.0,
+      "p95_ms": 61.94940900013535,
+      "passed": true,
+      "client": {
+        "profile": "constant",
+        "started_at_unix": 1796829159.3027513,
+        "load_stopped_at_unix": 1796829167.3055875,
+        "elapsed_seconds": 8.006102972000008,
+        "offered_requests": 33,
+        "sent_requests": 33,
+        "successful": 33,
+        "failed": 0,
+        "dropped_before_send": 0,
+        "measured_client_p95_ms": 61.94940900013535,
+        "source": "Real HTTP responses; target rate is generator control, not a model input"
+      }
+    },
+    {
+      "offered_rps": 8,
+      "received_rps": 8.0,
+      "error_fraction": 0.0,
+      "p95_ms": 36.77571900016119,
+      "passed": true,
+      "client": {
+        "profile": "constant",
+        "started_at_unix": 1796829170.7306783,
+        "load_stopped_at_unix": 1796829178.7356398,
+        "elapsed_seconds": 8.017758067999694,
+        "offered_requests": 65,
+        "sent_requests": 65,
+        "successful": 65,
+        "failed": 0,
+        "dropped_before_send": 0,
+        "measured_client_p95_ms": 36.77571900016119,
+        "source": "Real HTTP responses; target rate is generator control, not a model input"
+      }
+    },
+    {
+      "offered_rps": 12,
+      "received_rps": 12.0,
+      "error_fraction": 0.0,
+      "p95_ms": 72.4066689999745,
+      "passed": true,
+      "client": {
+        "profile": "constant",
+        "started_at_unix": 1796829182.0261319,
+        "load_stopped_at_unix": 1796829190.0299792,
+        "elapsed_seconds": 8.019096481999895,
+        "offered_requests": 97,
+        "sent_requests": 97,
+        "successful": 97,
+        "failed": 0,
+        "dropped_before_send": 0,
+        "measured_client_p95_ms": 72.4066689999745,
+        "source": "Real HTTP responses; target rate is generator control, not a model input"
+      }
+    },
+    {
+      "offered_rps": 18,
+      "received_rps": 18.0,
+      "error_fraction": 0.020689655172413793,
+      "p95_ms": 220.10684199995012,
+      "passed": false,
+      "client": {
+        "profile": "constant",
+        "started_at_unix": 1796829193.4349835,
+        "load_stopped_at_unix": 1796829201.4372861,
+        "elapsed_seconds": 8.03167215700023,
+        "offered_requests": 145,
+        "sent_requests": 145,
+        "successful": 142,
+        "failed": 3,
+        "dropped_before_send": 0,
+        "measured_client_p95_ms": 220.10684199995012,
+        "source": "Real HTTP responses; target rate is generator control, not a model input"
+      }
+    }
+  ],
+  "workers": 4,
+  "application_instances": 1,
+  "cpu_limit": 0.75,
+  "source": "Executed Docker HTTP load tests; validated lower bound, not an exact physical maximum",
+  "headroom_fraction": 0.15
+}

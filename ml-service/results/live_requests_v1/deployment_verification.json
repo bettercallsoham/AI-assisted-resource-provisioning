@@ -1,0 +1,67 @@
+{
+  "mode": "live_http",
+  "dashboard": "http://localhost:5180",
+  "application": "http://localhost:9000",
+  "containers": [
+    {
+      "Service": "application",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:9000->9000/tcp",
+      "Image": "capacity-planner-runtime:local"
+    },
+    {
+      "Service": "backend",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:3000->3000/tcp",
+      "Image": "capacity-planner-runtime:local"
+    },
+    {
+      "Service": "dashboard",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:5180->80/tcp",
+      "Image": "capacity-planner-dashboard"
+    },
+    {
+      "Service": "ml-service",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:8001->8001/tcp",
+      "Image": "capacity-planner-inference:local"
+    },
+    {
+      "Service": "prometheus",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:9090->9090/tcp",
+      "Image": "prom/prometheus:v3.1.0"
+    }
+  ],
+  "all_healthy": true,
+  "prometheus_targets": [
+    {
+      "job": "application",
+      "health": "up"
+    },
+    {
+      "job": "live-api",
+      "health": "up"
+    },
+    {
+      "job": "predictor",
+      "health": "up"
+    }
+  ],
+  "served_assets_sha256": {
+    "/assets/index-p2GFjQ_w.js": "8180a45082fd1f10f60dd02c34c4c86326be2655463da8140593a64227d96f29",
+    "/assets/index-BfTFPiGY.css": "680df4f96889953798e6f9597fa587ad4da9383a6407017c872d195d061fe0fc"
+  },
+  "heldout_metric_comparisons": 15,
+  "live_actual_pairs_recomputed": 49,
+  "model_ready": true,
+  "late_forecasts_since_backend_start": 40,
+  "current_measured_rps": 0,
+  "browser_visual_qa": "Unavailable: no connected browser. TypeScript/build, delivered assets and real HTTP integration checked."
+}

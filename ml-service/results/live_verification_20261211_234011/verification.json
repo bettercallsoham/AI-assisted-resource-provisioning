@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "reason": "45-second smoke run captured fewer than the required 20 actual before-target forecasts. No threshold or model was altered. A longer independent verification is required.",
+  "duration_seconds": 45
+}

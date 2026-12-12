@@ -1,0 +1,11 @@
+{
+  "all_three_scrape_targets_up": true,
+  "real_requests_sent": 80,
+  "successful_responses": 80,
+  "client_p95_ms": 94.80843699998331,
+  "query": "rate(live_http_received_total[20s])",
+  "peak_smoothed_rps": 4.0004444938326476,
+  "idle_smoothed_rps": 0.0,
+  "scrape_interval_seconds": 2,
+  "runtime_code_changed": false
+}

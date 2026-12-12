@@ -1,0 +1,11 @@
+{
+  "live_verification_result": "ml-service\\results\\live_verification_20261211_234159\\live_verification.json",
+  "raw_files_preserved": 1250,
+  "subset_hashes_verified": 20,
+  "bitbrains_values_reloaded": 72,
+  "live_reference_outputs_checked": 6,
+  "live_requests_verified": 795,
+  "timely_forecasts_verified": 24,
+  "services_left_running": true,
+  "models_retrained": false
+}

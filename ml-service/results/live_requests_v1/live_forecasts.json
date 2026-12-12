@@ -1,0 +1,2952 @@
+[
+  {
+    "ready": true,
+    "origin_timestamp": 1796830436,
+    "target_timestamp": 1796830438,
+    "lstm": [
+      0.31296974420547485,
+      1.238663673400879,
+      0.7806298732757568
+    ],
+    "random_forest": [
+      2.330396825396826,
+      2.3876507936507934,
+      2.309152777777777
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.330396825396826,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.010524830647749
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.0,
+          "contribution_rps": -1.2905946608946604
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 0.0833333358168602,
+          "contribution_rps": 0.4571959573412707
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.5109260439213565
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 0.0,
+          "contribution_rps": 0.5525668400272566
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830437.243811,
+    "issued_at_app_clock": 1796830437.2452807,
+    "issued_at_monotonic": 3573.744967508
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830437,
+    "target_timestamp": 1796830439,
+    "lstm": [
+      0.3087487518787384,
+      1.232914686203003,
+      0.7705645561218262
+    ],
+    "random_forest": [
+      2.679563492063492,
+      2.7814841269841266,
+      2.7164305555555552
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.679563492063492,
+      "additivity_error": 2.220446049250313e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.140382459766314
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.0,
+          "contribution_rps": -1.2452885582010578
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 0.0833333358168602,
+          "contribution_rps": 0.5009040674603186
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.17032890211640245
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 0.0,
+          "contribution_rps": 0.6019797811948855
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830438.6157143,
+    "issued_at_app_clock": 1796830438.617187,
+    "issued_at_monotonic": 3575.116870718
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830438,
+    "target_timestamp": 1796830440,
+    "lstm": [
+      0.30269524455070496,
+      1.2229714393615723,
+      0.7529005408287048
+    ],
+    "random_forest": [
+      2.679563492063492,
+      2.7814841269841266,
+      2.7164305555555552
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.679563492063492,
+      "additivity_error": 2.220446049250313e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.140382459766314
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.0,
+          "contribution_rps": -1.2452885582010578
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 0.0833333358168602,
+          "contribution_rps": 0.5009040674603186
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.17032890211640245
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 0.0,
+          "contribution_rps": 0.6019797811948855
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830439.7004209,
+    "issued_at_app_clock": 1796830439.701892,
+    "issued_at_monotonic": 3576.201577433
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830439,
+    "target_timestamp": 1796830441,
+    "lstm": [
+      2.4385738372802734,
+      3.3677031993865967,
+      3.04180908203125
+    ],
+    "random_forest": [
+      4.107665343915344,
+      4.92510052910053,
+      6.064551587301588
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 4.107665343915344,
+      "additivity_error": 2.6645352591003757e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 2.0,
+          "contribution_rps": -5.101119540895063
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.6666666865348816,
+          "contribution_rps": -1.2692588293650795
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 0.25,
+          "contribution_rps": 0.07717157462522126
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 2.0,
+          "contribution_rps": 0.7150838872354505
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 13.272007942199707,
+          "contribution_rps": 0.553108688822751
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830440.3108659,
+    "issued_at_app_clock": 1796830440.3123379,
+    "issued_at_monotonic": 3576.812022289
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830442,
+    "target_timestamp": 1796830444,
+    "lstm": [
+      4.048821449279785,
+      5.258031845092773,
+      5.704728603363037
+    ],
+    "random_forest": [
+      2.7735119047619055,
+      4.158261904761904,
+      5.359005952380954
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.7735119047619055,
+      "additivity_error": 8.881784197001252e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 3.0,
+          "contribution_rps": -5.494668039021163
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 2.6666667461395264,
+          "contribution_rps": -1.1455223572530868
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 0.9166666865348816,
+          "contribution_rps": -0.1019647073412693
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 0.5837220210537919
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 108.21294403076172,
+          "contribution_rps": -0.20073457616843088
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830443.7231221,
+    "issued_at_app_clock": 1796830443.7245939,
+    "issued_at_monotonic": 3580.224278567
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830443,
+    "target_timestamp": 1796830445,
+    "lstm": [
+      4.133845329284668,
+      5.452130317687988,
+      6.093594551086426
+    ],
+    "random_forest": [
+      2.832123015873017,
+      4.222873015873016,
+      5.420200396825398
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.832123015873017,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 3.0,
+          "contribution_rps": -5.478041969797178
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 3.0,
+          "contribution_rps": -1.1215654072971786
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 1.1666666269302368,
+          "contribution_rps": -0.09877547674162157
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 0.600538814484127
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 97.84821319580078,
+          "contribution_rps": -0.20271250826719606
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830444.7099626,
+    "issued_at_app_clock": 1796830444.7114334,
+    "issued_at_monotonic": 3581.211118948
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830444,
+    "target_timestamp": 1796830446,
+    "lstm": [
+      4.205649375915527,
+      5.530834197998047,
+      6.3216872215271
+    ],
+    "random_forest": [
+      2.636259920634921,
+      5.633684523809524,
+      6.612947420634923
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.636259920634921,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 3.0,
+          "contribution_rps": -5.608027915564374
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 3.0,
+          "contribution_rps": -0.6384737516534401
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 1.4166666269302368,
+          "contribution_rps": 0.3292705853174611
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.09566160989858934
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 65.30048370361328,
+          "contribution_rps": -0.48352695105820065
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830445.412082,
+    "issued_at_app_clock": 1796830445.413555,
+    "issued_at_monotonic": 3581.913238448
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830445,
+    "target_timestamp": 1796830447,
+    "lstm": [
+      4.248847484588623,
+      5.565604209899902,
+      6.476996898651123
+    ],
+    "random_forest": [
+      3.0909126984126987,
+      3.693130952380954,
+      3.776569444444446
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 3.0909126984126987,
+      "additivity_error": 8.881784197001252e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 3.0,
+          "contribution_rps": -5.440572054122574
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 3.0,
+          "contribution_rps": -0.6384598544973549
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 1.5833333730697632,
+          "contribution_rps": 0.4801955274470906
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.0467146356922403
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 46.61944580078125,
+          "contribution_rps": -0.3962158482142851
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830446.2041516,
+    "issued_at_app_clock": 1796830446.2056246,
+    "issued_at_monotonic": 3582.705307921
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830446,
+    "target_timestamp": 1796830448,
+    "lstm": [
+      4.263100624084473,
+      5.568694114685059,
+      6.556922435760498
+    ],
+    "random_forest": [
+      3.206884920634921,
+      3.7574087301587316,
+      3.790361111111112
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 3.206884920634921,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 3.0,
+          "contribution_rps": -5.443088472773369
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 3.0,
+          "contribution_rps": -0.6219869378306885
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 1.8333333730697632,
+          "contribution_rps": 0.4782106894841279
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.04116194058642027
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 44.123382568359375,
+          "contribution_rps": -0.2977679811507929
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830447.3088078,
+    "issued_at_app_clock": 1796830447.3102808,
+    "issued_at_monotonic": 3583.809964879
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830447,
+    "target_timestamp": 1796830449,
+    "lstm": [
+      4.285698413848877,
+      5.542952537536621,
+      6.590645790100098
+    ],
+    "random_forest": [
+      3.087579365079365,
+      3.7140753968253986,
+      3.8314027777777784
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 3.087579365079365,
+      "additivity_error": 1.3322676295501878e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 3.0,
+          "contribution_rps": -5.440857470789242
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 3.0,
+          "contribution_rps": -0.639288095238096
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 2.0833332538604736,
+          "contribution_rps": 0.4771624255952386
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.04691903384038833
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 47.03094482421875,
+          "contribution_rps": -0.3951980241402117
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830448.2014818,
+    "issued_at_app_clock": 1796830448.2029548,
+    "issued_at_monotonic": 3584.702638071
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830448,
+    "target_timestamp": 1796830450,
+    "lstm": [
+      4.2826361656188965,
+      5.539035320281982,
+      6.621120452880859
+    ],
+    "random_forest": [
+      2.4944312169312166,
+      2.6228432539682536,
+      2.4623878968253967
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.4944312169312166,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 3.0,
+          "contribution_rps": -5.640591509589947
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 3.0,
+          "contribution_rps": -0.638227215608466
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 2.3333332538604736,
+          "contribution_rps": 0.29286996527777875
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.10920129794973588
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 41.84619903564453,
+          "contribution_rps": -0.543098288690476
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830449.6162202,
+    "issued_at_app_clock": 1796830449.6176915,
+    "issued_at_monotonic": 3586.117376677
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830451,
+    "target_timestamp": 1796830453,
+    "lstm": [
+      7.344601631164551,
+      8.415385246276855,
+      9.655381202697754
+    ],
+    "random_forest": [
+      7.557916666666666,
+      8.639097222222222,
+      10.093790674603174
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 7.557916666666666,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 6.0,
+          "contribution_rps": -3.081285311948853
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 5.666666507720947,
+          "contribution_rps": -0.025937621252204807
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 3.5833332538604736,
+          "contribution_rps": 0.1724279541446218
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 3.0,
+          "contribution_rps": 1.4402368303571427
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 71.97562408447266,
+          "contribution_rps": -0.0802047481261018
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830452.7171822,
+    "issued_at_app_clock": 1796830452.7186553,
+    "issued_at_monotonic": 3589.218338553
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830460,
+    "target_timestamp": 1796830462,
+    "lstm": [
+      18.14891242980957,
+      18.87244415283203,
+      20.085918426513672
+    ],
+    "random_forest": [
+      16.201527777777777,
+      16.19763888888891,
+      16.162412698412712
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 16.201527777777777,
+      "additivity_error": 0.0,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 17.0,
+          "contribution_rps": 4.959299567350087
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 17.0,
+          "contribution_rps": 1.4447467124118152
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 10.5,
+          "contribution_rps": 0.05438113701499189
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 7.0,
+          "contribution_rps": 0.5766384121472656
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 466.0624694824219,
+          "contribution_rps": 0.03378238536155287
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830476.4339862,
+    "issued_at_app_clock": 1796830461.9083438,
+    "issued_at_monotonic": 3598.408028709
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830462,
+    "target_timestamp": 1796830464,
+    "lstm": [
+      16.02850341796875,
+      16.865354537963867,
+      17.533151626586914
+    ],
+    "random_forest": [
+      15.318452380952381,
+      15.196583333333345,
+      15.086837301587307
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 15.318452380952381,
+      "additivity_error": 5.329070518200751e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 15.0,
+          "contribution_rps": 4.821574032738097
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.33333396911621,
+          "contribution_rps": 1.61498539837863
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 12.25,
+          "contribution_rps": -0.0643279734347434
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.1523609395041686
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 336.4001159667969,
+          "contribution_rps": -0.03409770071749214
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830478.3493907,
+    "issued_at_app_clock": 1796830463.8237443,
+    "issued_at_monotonic": 3600.323433343
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830463,
+    "target_timestamp": 1796830465,
+    "lstm": [
+      17.88750648498535,
+      18.83692169189453,
+      19.430587768554688
+    ],
+    "random_forest": [
+      16.237638888888892,
+      16.200694444444466,
+      16.16477380952382
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 16.237638888888892,
+      "additivity_error": 7.105427357601002e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 17.0,
+          "contribution_rps": 5.554561020171959
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.33333396911621,
+          "contribution_rps": 1.6391593860229277
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 13.166666984558105,
+          "contribution_rps": -0.16683263613315608
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": 0.029889117614638812
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 266.9544372558594,
+          "contribution_rps": 0.04818243772045937
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830479.2373483,
+    "issued_at_app_clock": 1796830464.7117057,
+    "issued_at_monotonic": 3601.211390433
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830464,
+    "target_timestamp": 1796830466,
+    "lstm": [
+      16.861825942993164,
+      17.824092864990234,
+      18.225650787353516
+    ],
+    "random_forest": [
+      16.201388888888893,
+      16.117888888888906,
+      15.964412698412712
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 16.201388888888893,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 16.0,
+          "contribution_rps": 5.653963566468255
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.0,
+          "contribution_rps": 1.6789271807860362
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 14.0,
+          "contribution_rps": -0.1016929039903006
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.15151935550946005
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 187.0001983642578,
+          "contribution_rps": -0.010969162357701146
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830480.2344708,
+    "issued_at_app_clock": 1796830465.708828,
+    "issued_at_monotonic": 3602.208512954
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830465,
+    "target_timestamp": 1796830467,
+    "lstm": [
+      16.935068130493164,
+      17.72812271118164,
+      17.857641220092773
+    ],
+    "random_forest": [
+      16.25375,
+      16.20400000000002,
+      16.16763492063493
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 16.25375,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 16.0,
+          "contribution_rps": 5.12288247905644
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.33333396911621,
+          "contribution_rps": 1.6149236634700195
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 14.75,
+          "contribution_rps": -0.10513767912257486
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 0.44356796737213416
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 148.65586853027344,
+          "contribution_rps": 0.044834005731923886
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830481.3303664,
+    "issued_at_app_clock": 1796830466.8047247,
+    "issued_at_monotonic": 3603.304408768
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830466,
+    "target_timestamp": 1796830468,
+    "lstm": [
+      16.857620239257812,
+      17.666271209716797,
+      17.636104583740234
+    ],
+    "random_forest": [
+      16.274206349206352,
+      16.087444444444454,
+      15.893361111111117
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 16.274206349206352,
+      "additivity_error": 7.105427357601002e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 16.0,
+          "contribution_rps": 5.769766906415343
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.0,
+          "contribution_rps": 1.6978447733786273
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 15.666666984558105,
+          "contribution_rps": -0.17723819168871457
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.15143633632956677
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 207.62583923339844,
+          "contribution_rps": 0.002589633938592944
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830481.9363651,
+    "issued_at_app_clock": 1796830467.4107232,
+    "issued_at_monotonic": 3603.910407574
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830467,
+    "target_timestamp": 1796830469,
+    "lstm": [
+      17.252836227416992,
+      17.367006301879883,
+      16.991798400878906
+    ],
+    "random_forest": [
+      16.0125,
+      15.654819444444461,
+      14.537604166666656
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 16.0125,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 17.0,
+          "contribution_rps": 5.066793705908289
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.33333396911621,
+          "contribution_rps": 1.5915930748456786
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 16.25,
+          "contribution_rps": -0.2284251129850098
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 0.4496457782186941
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 261.657958984375,
+          "contribution_rps": 0.0002129905202809001
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830483.0391145,
+    "issued_at_app_clock": 1796830468.5134726,
+    "issued_at_monotonic": 3605.01315693
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830468,
+    "target_timestamp": 1796830470,
+    "lstm": [
+      16.40218162536621,
+      16.61836051940918,
+      16.505159378051758
+    ],
+    "random_forest": [
+      16.259623015873018,
+      16.16488888888891,
+      16.065944444444447
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 16.259623015873018,
+      "additivity_error": 7.105427357601002e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 16.0,
+          "contribution_rps": 5.653051140873015
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.33333396911621,
+          "contribution_rps": 1.578379045414461
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 15.916666984558105,
+          "contribution_rps": -0.16570499063051153
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": 0.04042412918871094
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 177.72071838378906,
+          "contribution_rps": 0.02079412753527224
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830483.7497234,
+    "issued_at_app_clock": 1796830469.22408,
+    "issued_at_monotonic": 3605.72376549
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830469,
+    "target_timestamp": 1796830471,
+    "lstm": [
+      17.231901168823242,
+      17.21848487854004,
+      16.929929733276367
+    ],
+    "random_forest": [
+      16.073472222222225,
+      15.67958134920636,
+      14.491737103174593
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 16.073472222222225,
+      "additivity_error": 5.329070518200751e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 17.0,
+          "contribution_rps": 5.0885872574955915
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.66666603088379,
+          "contribution_rps": 1.5718664544753098
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 16.5,
+          "contribution_rps": -0.2559636546516737
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 0.45435302028218605
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 92.77873992919922,
+          "contribution_rps": 0.08194958112874791
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830484.73632,
+    "issued_at_app_clock": 1796830470.2106793,
+    "issued_at_monotonic": 3606.71036183
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830470,
+    "target_timestamp": 1796830472,
+    "lstm": [
+      16.168527603149414,
+      16.06824493408203,
+      15.706001281738281
+    ],
+    "random_forest": [
+      15.46246031746032,
+      14.832452380952379,
+      13.598523809523812
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 15.46246031746032,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 16.0,
+          "contribution_rps": 5.465607454254848
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.33333396911621,
+          "contribution_rps": 1.6808309591450228
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 16.33333396911621,
+          "contribution_rps": -0.4023180031966491
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.16974673245350297
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 34.3680419921875,
+          "contribution_rps": -0.2445929237814655
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830485.9443796,
+    "issued_at_app_clock": 1796830471.4187362,
+    "issued_at_monotonic": 3607.918422416
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830471,
+    "target_timestamp": 1796830473,
+    "lstm": [
+      15.914758682250977,
+      15.56103229522705,
+      14.913725852966309
+    ],
+    "random_forest": [
+      15.467876984126983,
+      14.870396825396824,
+      13.663259920634923
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 15.467876984126983,
+      "additivity_error": 5.329070518200751e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 16.0,
+          "contribution_rps": 5.355003441909169
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.33333396911621,
+          "contribution_rps": 1.5610881531084655
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 16.33333396911621,
+          "contribution_rps": -0.3544078510802474
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": 0.0320507027116393
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 34.69417953491211,
+          "contribution_rps": -0.2585370260141107
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830487.1369834,
+    "issued_at_app_clock": 1796830472.6113405,
+    "issued_at_monotonic": 3609.111025751
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830472,
+    "target_timestamp": 1796830474,
+    "lstm": [
+      14.800153732299805,
+      14.380365371704102,
+      13.69095230102539
+    ],
+    "random_forest": [
+      14.417182539682537,
+      13.281863756613754,
+      11.827666666666667
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 14.417182539682537,
+      "additivity_error": 5.329070518200751e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 15.0,
+          "contribution_rps": 4.697235160383595
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 15.666666984558105,
+          "contribution_rps": 1.4618628785373566
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 16.16666603088379,
+          "contribution_rps": -0.34314783123897874
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -2.0,
+          "contribution_rps": -0.567595231832211
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 82.51317596435547,
+          "contribution_rps": 0.03614800034070769
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830488.1519873,
+    "issued_at_app_clock": 1796830473.6263444,
+    "issued_at_monotonic": 3610.126029718
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830473,
+    "target_timestamp": 1796830475,
+    "lstm": [
+      16.747413635253906,
+      16.346132278442383,
+      15.497591018676758
+    ],
+    "random_forest": [
+      15.87299603174603,
+      15.529732142857155,
+      14.68279662698412
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 15.87299603174603,
+      "additivity_error": 7.105427357601002e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 17.0,
+          "contribution_rps": 5.009601394400353
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.0,
+          "contribution_rps": 1.5089350722001758
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 16.16666603088379,
+          "contribution_rps": -0.25925375055114863
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 0.4318566578483251
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 168.2753143310547,
+          "contribution_rps": 0.04917709435626204
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830489.0414848,
+    "issued_at_app_clock": 1796830474.5158415,
+    "issued_at_monotonic": 3611.015526986
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830474,
+    "target_timestamp": 1796830476,
+    "lstm": [
+      15.72670841217041,
+      15.240203857421875,
+      14.298408508300781
+    ],
+    "random_forest": [
+      15.892162698412697,
+      15.31323611111112,
+      14.103515873015862
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 15.892162698412697,
+      "additivity_error": 5.329070518200751e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 16.0,
+          "contribution_rps": 5.528153869047618
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.0,
+          "contribution_rps": 1.4801314925044098
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 16.25,
+          "contribution_rps": -0.29741005015432115
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": 0.0295212356701942
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 218.91424560546875,
+          "contribution_rps": 0.019086587852734316
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830489.8336082,
+    "issued_at_app_clock": 1796830475.3079636,
+    "issued_at_monotonic": 3611.807650856
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830475,
+    "target_timestamp": 1796830477,
+    "lstm": [
+      15.718988418579102,
+      15.152235984802246,
+      14.271294593811035
+    ],
+    "random_forest": [
+      16.060416666666665,
+      15.881093253968276,
+      15.238114087301579
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 16.060416666666665,
+      "additivity_error": 7.105427357601002e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 16.0,
+          "contribution_rps": 5.0737689373897705
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 16.33333396911621,
+          "contribution_rps": 1.5975353202160483
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 16.16666603088379,
+          "contribution_rps": -0.21885902502204682
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 0.4473461254409158
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 171.9241485595703,
+          "contribution_rps": 0.027945745149910814
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830491.128358,
+    "issued_at_app_clock": 1796830476.602717,
+    "issued_at_monotonic": 3613.102399945
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830476,
+    "target_timestamp": 1796830478,
+    "lstm": [
+      14.690829277038574,
+      14.133113861083984,
+      13.30139446258545
+    ],
+    "random_forest": [
+      14.42944444444444,
+      13.424169312169317,
+      12.257087301587301
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 14.42944444444444,
+      "additivity_error": 5.329070518200751e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 15.0,
+          "contribution_rps": 4.674592534722219
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 15.666666984558105,
+          "contribution_rps": 1.4962179380611667
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 16.08333396911621,
+          "contribution_rps": -0.33896332396384665
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -2.0,
+          "contribution_rps": -0.5470784659591964
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 88.19554901123047,
+          "contribution_rps": 0.01199619809203106
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830492.03811,
+    "issued_at_app_clock": 1796830477.512467,
+    "issued_at_monotonic": 3614.012152241
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830477,
+    "target_timestamp": 1796830479,
+    "lstm": [
+      13.433613777160645,
+      12.678082466125488,
+      11.642193794250488
+    ],
+    "random_forest": [
+      13.236210317460317,
+      11.985078042328043,
+      10.410202380952379
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 13.236210317460317,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 14.0,
+          "contribution_rps": 3.7982427083333334
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 15.0,
+          "contribution_rps": 1.3418679713804715
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 15.916666984558105,
+          "contribution_rps": -0.436203472222223
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -2.0,
+          "contribution_rps": -0.5173839789261669
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 38.11561584472656,
+          "contribution_rps": -0.08299247459716236
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830493.1405342,
+    "issued_at_app_clock": 1796830478.614893,
+    "issued_at_monotonic": 3615.114576236
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830478,
+    "target_timestamp": 1796830480,
+    "lstm": [
+      12.087896347045898,
+      11.054938316345215,
+      9.763860702514648
+    ],
+    "random_forest": [
+      12.03512626262626,
+      10.776506974506978,
+      9.213692640692642
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 12.03512626262626,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 13.0,
+          "contribution_rps": 3.1830142967372117
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 14.0,
+          "contribution_rps": 0.9599950466971292
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 15.666666984558105,
+          "contribution_rps": -0.6366491732804241
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.5719374541546431
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 36.73213195800781,
+          "contribution_rps": -0.03197601686508025
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830494.13739,
+    "issued_at_app_clock": 1796830479.611748,
+    "issued_at_monotonic": 3616.111431918
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830479,
+    "target_timestamp": 1796830481,
+    "lstm": [
+      11.011073112487793,
+      9.97789478302002,
+      8.624870300292969
+    ],
+    "random_forest": [
+      11.114285714285712,
+      9.7493253968254,
+      8.174535714285717
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 11.114285714285712,
+      "additivity_error": 5.329070518200751e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 12.0,
+          "contribution_rps": 2.630349597412618
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 13.0,
+          "contribution_rps": 0.4262661125140277
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 15.25,
+          "contribution_rps": -0.5058827959656106
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.6725191959275314
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 83.1703109741211,
+          "contribution_rps": 0.10339243276014023
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830494.8452892,
+    "issued_at_app_clock": 1796830480.3196476,
+    "issued_at_monotonic": 3616.81933111
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830480,
+    "target_timestamp": 1796830482,
+    "lstm": [
+      9.83967113494873,
+      8.586074829101562,
+      7.189563274383545
+    ],
+    "random_forest": [
+      10.195416666666663,
+      8.818440476190478,
+      7.092214285714286
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 10.195416666666663,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 11.0,
+          "contribution_rps": 2.0149976934523806
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 12.0,
+          "contribution_rps": 0.23444456669873184
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 14.833333015441895,
+          "contribution_rps": -0.39218659611993
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.8722341537898852
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 81.98267364501953,
+          "contribution_rps": 0.07771559293330065
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830495.937738,
+    "issued_at_app_clock": 1796830481.4120936,
+    "issued_at_monotonic": 3617.911780368
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830481,
+    "target_timestamp": 1796830483,
+    "lstm": [
+      8.750136375427246,
+      7.4460368156433105,
+      6.080502033233643
+    ],
+    "random_forest": [
+      8.856428571428571,
+      7.620146825396829,
+      6.058489087301589
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 8.856428571428571,
+      "additivity_error": 2.6645352591003757e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 10.0,
+          "contribution_rps": 1.0300678984788358
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 11.0,
+          "contribution_rps": -0.09275494553671688
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 14.25,
+          "contribution_rps": -0.1698233190035275
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.9446014074274485
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 84.08580780029297,
+          "contribution_rps": -0.0991392185746351
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830496.7347324,
+    "issued_at_app_clock": 1796830482.2090902,
+    "issued_at_monotonic": 3618.708774314
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830482,
+    "target_timestamp": 1796830484,
+    "lstm": [
+      7.713070869445801,
+      6.397246837615967,
+      5.096625804901123
+    ],
+    "random_forest": [
+      8.059087301587304,
+      6.991271825396826,
+      5.631159722222226
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 8.059087301587304,
+      "additivity_error": 3.552713678800501e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 9.0,
+          "contribution_rps": 0.4731271562349704
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 10.0,
+          "contribution_rps": -0.4155658552288746
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 13.666666984558105,
+          "contribution_rps": -0.17192470789241507
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.9703152001162407
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 36.208431243896484,
+          "contribution_rps": 0.011086345097804456
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830497.8362777,
+    "issued_at_app_clock": 1796830483.3106358,
+    "issued_at_monotonic": 3619.810320203
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830483,
+    "target_timestamp": 1796830485,
+    "lstm": [
+      6.729269504547119,
+      5.452715873718262,
+      4.252811431884766
+    ],
+    "random_forest": [
+      7.4171924603174615,
+      6.364103174603178,
+      5.021844246031745
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 7.4171924603174615,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 8.0,
+          "contribution_rps": -0.08004074499959886
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 9.0,
+          "contribution_rps": -0.49828406234968636
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 13.0,
+          "contribution_rps": -0.1853035190696643
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.8919556267035426
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 38.57064437866211,
+          "contribution_rps": -0.059903150052107806
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830498.8458488,
+    "issued_at_app_clock": 1796830484.320207,
+    "issued_at_monotonic": 3620.819891358
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830484,
+    "target_timestamp": 1796830486,
+    "lstm": [
+      5.746428966522217,
+      4.485663890838623,
+      3.3754186630249023
+    ],
+    "random_forest": [
+      5.883164682539683,
+      4.60435119047619,
+      3.4042599206349218
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 5.883164682539683,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 7.0,
+          "contribution_rps": -2.398397256794131
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 8.0,
+          "contribution_rps": -0.05263803887085031
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 12.333333015441895,
+          "contribution_rps": -0.04127786596119977
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.644142151174442
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 47.19374465942383,
+          "contribution_rps": -0.11305956815175536
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830499.9388316,
+    "issued_at_app_clock": 1796830485.41319,
+    "issued_at_monotonic": 3621.912873761
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830485,
+    "target_timestamp": 1796830487,
+    "lstm": [
+      4.813018798828125,
+      3.604633331298828,
+      2.621217727661133
+    ],
+    "random_forest": [
+      5.246984126984129,
+      4.6456051587301594,
+      3.851740079365078
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 5.246984126984129,
+      "additivity_error": 8.881784197001252e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 6.0,
+          "contribution_rps": -2.985000729016352
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 7.0,
+          "contribution_rps": -0.12424361922799404
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 11.416666984558105,
+          "contribution_rps": -0.02511641589506164
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.7240081895342299
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 60.038665771484375,
+          "contribution_rps": -0.02732648283429541
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830500.7362924,
+    "issued_at_app_clock": 1796830486.2106502,
+    "issued_at_monotonic": 3622.710334461
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830486,
+    "target_timestamp": 1796830488,
+    "lstm": [
+      3.9303810596466064,
+      2.8540990352630615,
+      2.029356002807617
+    ],
+    "random_forest": [
+      4.116587301587301,
+      3.386742063492064,
+      2.832017857142857
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 4.116587301587301,
+      "additivity_error": 8.881784197001252e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 5.0,
+          "contribution_rps": -3.749269735299424
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 6.0,
+          "contribution_rps": -0.3050558216089472
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 10.5,
+          "contribution_rps": 0.02274139660493836
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.8731009805395216
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 57.68819046020508,
+          "contribution_rps": -0.11140712106180839
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830501.8374178,
+    "issued_at_app_clock": 1796830487.3117762,
+    "issued_at_monotonic": 3623.811459963
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830487,
+    "target_timestamp": 1796830489,
+    "lstm": [
+      4.012040138244629,
+      3.1310417652130127,
+      2.3594913482666016
+    ],
+    "random_forest": [
+      3.7055059523809533,
+      2.642482142857143,
+      2.0043392857142863
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 3.7055059523809533,
+      "additivity_error": 1.3322676295501878e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 5.0,
+          "contribution_rps": -3.9253728575436915
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 5.333333492279053,
+          "contribution_rps": -0.5220136754449262
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 9.583333015441895,
+          "contribution_rps": 0.10124653328924216
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -2.0,
+          "contribution_rps": -0.8551816573472814
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 47.67692565917969,
+          "contribution_rps": -0.22585195406445358
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830502.8455837,
+    "issued_at_app_clock": 1796830488.3199415,
+    "issued_at_monotonic": 3624.819625896
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830488,
+    "target_timestamp": 1796830490,
+    "lstm": [
+      2.1796514987945557,
+      1.4418014287948608,
+      0.8734225034713745
+    ],
+    "random_forest": [
+      2.62943783068783,
+      2.0690608465608475,
+      1.8777334656084659
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.62943783068783,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 3.0,
+          "contribution_rps": -5.270492403950218
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 4.333333492279053,
+          "contribution_rps": -0.5193790055816097
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 8.583333015441895,
+          "contribution_rps": -0.05389843474426833
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.816642694053632
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 33.2640266418457,
+          "contribution_rps": 0.15717080552549326
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830503.646962,
+    "issued_at_app_clock": 1796830489.1213193,
+    "issued_at_monotonic": 3625.621004695
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830489,
+    "target_timestamp": 1796830491,
+    "lstm": [
+      0.41465291380882263,
+      0.0,
+      0.0
+    ],
+    "random_forest": [
+      2.040505952380952,
+      1.7651746031746034,
+      1.5994662698412696
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.040505952380952,
+      "additivity_error": 4.440892098500626e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 1.0,
+          "contribution_rps": -5.783196052539282
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 3.0,
+          "contribution_rps": -0.6958764014149433
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 7.5,
+          "contribution_rps": -0.0057670001102293825
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -4.0,
+          "contribution_rps": -0.7470187687890812
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 32.221004486083984,
+          "contribution_rps": 0.1396846117424249
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830505.3389838,
+    "issued_at_app_clock": 1796830490.8166072,
+    "issued_at_monotonic": 3627.316290531
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830490,
+    "target_timestamp": 1796830492,
+    "lstm": [
+      1.4858262538909912,
+      0.9928486347198486,
+      0.7287390828132629
+    ],
+    "random_forest": [
+      1.821322751322751,
+      1.7074603174603182,
+      1.499350198412698
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 1.821322751322751,
+      "additivity_error": 4.440892098500626e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 2.0,
+          "contribution_rps": -5.560061768478436
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 2.0,
+          "contribution_rps": -0.88131620520683
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 6.583333492279053,
+          "contribution_rps": 0.12710371197089956
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -3.0,
+          "contribution_rps": -0.6957028957732084
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 49.79014205932617,
+          "contribution_rps": -0.3013796546817377
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830505.8327465,
+    "issued_at_app_clock": 1796830491.3103695,
+    "issued_at_monotonic": 3627.810053539
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830491,
+    "target_timestamp": 1796830493,
+    "lstm": [
+      0.6073046326637268,
+      0.18884633481502533,
+      0.07656565308570862
+    ],
+    "random_forest": [
+      1.3192559523809524,
+      1.2815396825396828,
+      0.9592549603174604
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 1.3192559523809524,
+      "additivity_error": 4.440892098500626e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 1.0,
+          "contribution_rps": -5.901861465347924
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.3333333730697632,
+          "contribution_rps": -0.9029189912518036
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 5.666666507720947,
+          "contribution_rps": 0.02099890046296296
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -2.0,
+          "contribution_rps": -0.7851523528940187
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 50.368595123291016,
+          "contribution_rps": -0.24448970208032758
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830507.048334,
+    "issued_at_app_clock": 1796830492.525956,
+    "issued_at_monotonic": 3629.025641458
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830492,
+    "target_timestamp": 1796830494,
+    "lstm": [
+      1.615272879600525,
+      1.3073387145996094,
+      1.175472617149353
+    ],
+    "random_forest": [
+      3.389305555555557,
+      4.075027777777778,
+      4.809670634920638
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 3.389305555555557,
+      "additivity_error": 8.881784197001252e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 2.0,
+          "contribution_rps": -5.255924997244267
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.6666666269302368,
+          "contribution_rps": -1.3668911706349203
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 4.916666507720947,
+          "contribution_rps": 0.12695712632275147
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 1.0,
+          "contribution_rps": 1.02828175154321
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 50.96601486206055,
+          "contribution_rps": -0.27579671792328014
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830507.730417,
+    "issued_at_app_clock": 1796830493.2080395,
+    "issued_at_monotonic": 3629.707724237
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830493,
+    "target_timestamp": 1796830495,
+    "lstm": [
+      0.7035836577415466,
+      0.4617384970188141,
+      0.32288050651550293
+    ],
+    "random_forest": [
+      1.1947619047619047,
+      1.0809246031746034,
+      0.713013888888889
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 1.1947619047619047,
+      "additivity_error": 1.5543122344752192e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 1.0,
+          "contribution_rps": -6.128663562459918
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.3333333730697632,
+          "contribution_rps": -0.9592113606301113
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 4.166666507720947,
+          "contribution_rps": -0.16653222552910008
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.7482965879028378
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 31.649580001831055,
+          "contribution_rps": 0.06478607779180713
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830508.7325783,
+    "issued_at_app_clock": 1796830494.2102015,
+    "issued_at_monotonic": 3630.709885418
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830494,
+    "target_timestamp": 1796830496,
+    "lstm": [
+      0.8314036726951599,
+      0.7413251996040344,
+      0.506629467010498
+    ],
+    "random_forest": [
+      1.2570634920634922,
+      1.1994801587301587,
+      0.8024920634920638
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 1.2570634920634922,
+      "additivity_error": 1.3322676295501878e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 1.0,
+          "contribution_rps": -6.329090032517637
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 1.3333333730697632,
+          "contribution_rps": -1.2296815641534393
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 3.5,
+          "contribution_rps": -0.14346719576719574
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.3905415178571432
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 30.85875129699707,
+          "contribution_rps": 0.21716423886684288
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830509.8336875,
+    "issued_at_app_clock": 1796830495.3113098,
+    "issued_at_monotonic": 3631.810994969
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830495,
+    "target_timestamp": 1796830497,
+    "lstm": [
+      0.02855602651834488,
+      0.32138338685035706,
+      0.0
+    ],
+    "random_forest": [
+      0.875952380952381,
+      0.8009523809523812,
+      0.48183730158730154
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 0.875952380952381,
+      "additivity_error": 4.440892098500626e-16,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.15835588223505
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.6666666865348816,
+          "contribution_rps": -1.386478911886724
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 2.8333332538604736,
+          "contribution_rps": -0.12485533234126966
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -2.0,
+          "contribution_rps": -0.8172805330086579
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 20.09134864807129,
+          "contribution_rps": 0.23024347693201833
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830511.0309713,
+    "issued_at_app_clock": 1796830496.5085945,
+    "issued_at_monotonic": 3633.00827844
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830496,
+    "target_timestamp": 1796830498,
+    "lstm": [
+      0.19132649898529053,
+      0.8202144503593445,
+      0.3619871735572815
+    ],
+    "random_forest": [
+      2.330396825396826,
+      2.3876507936507934,
+      2.309152777777777
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.330396825396826,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.010524830647749
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.3333333432674408,
+          "contribution_rps": -1.2905946608946604
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 2.25,
+          "contribution_rps": 0.4571959573412707
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.5109260439213565
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 10.039083480834961,
+          "contribution_rps": 0.5525668400272566
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830512.0336661,
+    "issued_at_app_clock": 1796830497.5112886,
+    "issued_at_monotonic": 3634.010973456
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830497,
+    "target_timestamp": 1796830499,
+    "lstm": [
+      0.30104148387908936,
+      1.11637544631958,
+      0.722936749458313
+    ],
+    "random_forest": [
+      2.330396825396826,
+      2.3876507936507934,
+      2.309152777777777
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.330396825396826,
+      "additivity_error": 1.7763568394002505e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.010524830647749
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.0,
+          "contribution_rps": -1.2905946608946604
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 1.75,
+          "contribution_rps": 0.4571959573412707
+        },
+        {
+          "name": "Recent RPS change",
+          "value": -1.0,
+          "contribution_rps": -0.5109260439213565
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 0.0,
+          "contribution_rps": 0.5525668400272566
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830512.9369287,
+    "issued_at_app_clock": 1796830498.4145525,
+    "issued_at_monotonic": 3634.914235694
+  },
+  {
+    "ready": true,
+    "origin_timestamp": 1796830498,
+    "target_timestamp": 1796830500,
+    "lstm": [
+      0.34835952520370483,
+      1.2485816478729248,
+      0.8841045498847961
+    ],
+    "random_forest": [
+      2.679563492063492,
+      2.7814841269841266,
+      2.7164305555555552
+    ],
+    "default_model": "lstm",
+    "target_definitions": [
+      "RPS in the one-second interval starting 2 seconds after the last closed bucket",
+      "Mean RPS for the five future buckets +2 through +6",
+      "Mean RPS for the ten future buckets +2 through +11"
+    ],
+    "shap": {
+      "model": "Random Forest",
+      "target": "Next full-second received RPS",
+      "base_rps": 9.132679563492063,
+      "prediction_rps": 2.679563492063492,
+      "additivity_error": 2.220446049250313e-15,
+      "features": [
+        {
+          "name": "Latest received RPS",
+          "value": 0.0,
+          "contribution_rps": -6.140382459766314
+        },
+        {
+          "name": "3-second mean RPS",
+          "value": 0.0,
+          "contribution_rps": -1.2452885582010578
+        },
+        {
+          "name": "12-second mean RPS",
+          "value": 1.3333333730697632,
+          "contribution_rps": 0.5009040674603186
+        },
+        {
+          "name": "Recent RPS change",
+          "value": 0.0,
+          "contribution_rps": -0.17032890211640245
+        },
+        {
+          "name": "Recent p95 latency (ms)",
+          "value": 0.0,
+          "contribution_rps": 0.6019797811948855
+        }
+      ],
+      "method": "Exact interventional Shapley values over empirical training background; not causal effects"
+    },
+    "issued_at_wall": 1796830513.7294247,
+    "issued_at_app_clock": 1796830499.2070487,
+    "issued_at_monotonic": 3635.706731878
+  }
+]

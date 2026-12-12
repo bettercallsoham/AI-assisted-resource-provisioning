@@ -1,0 +1,45 @@
+{
+  "mode": "live_http",
+  "real_cpu_work_endpoint_verified": true,
+  "monitoring_does_not_count_as_workload": true,
+  "measured_source_matches_dashboard_checks": 113,
+  "forecasts_verified_before_target": 49,
+  "future_load_schedule_not_an_input": true,
+  "live_shap_additivity_verified": true,
+  "received_during_test": 523,
+  "load_generator": {
+    "profile": "demo",
+    "started_at_unix": 1796830439.6045654,
+    "load_stopped_at_unix": 1796830499.6085308,
+    "elapsed_seconds": 60.011088471999756,
+    "offered_requests": 523,
+    "sent_requests": 523,
+    "measurement_clock": "application monotonic-anchored clock",
+    "successful": 483,
+    "failed": 40,
+    "dropped_before_send": 0,
+    "measured_client_p95_ms": 545.0245440001709,
+    "source": "Real HTTP responses; target rate is generator control, not a model input"
+  },
+  "live_evaluation": {
+    "lstm": {
+      "mae": 0.9462911999043153,
+      "mse": 1.385854278738048,
+      "rmse": 1.1772231219008773,
+      "r2": 0.9647621878759473
+    },
+    "random_forest": {
+      "mae": 1.0202107076596876,
+      "mse": 1.7477546022000128,
+      "rmse": 1.322026702529118,
+      "r2": 0.9555602278997519
+    }
+  },
+  "capacity_states": {
+    "normal": 72,
+    "warning": 3,
+    "critical": 38
+  },
+  "validated_capacity_rps": 12,
+  "note": "Controlled actual HTTP experiment; not production traffic accuracy evidence"
+}
